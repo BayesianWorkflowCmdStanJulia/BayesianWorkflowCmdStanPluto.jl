@@ -238,7 +238,12 @@ these are only listed when the difference changes what the text says.
   overestimated (0.70) and `sigma_b` underestimated (0.33), true values 0.5 (book: 0.55 and
   0.61). The model reduces the genre bias of the raw averages by about 40% but does not
   remove it, because rater severity and genre are partly confounded.
-* Exercises 16.1-16.x: not done yet (to be decided).
+* Exercises not done yet. Suggested:
+  * 16.3 + 16.4 (no overlap between rater groups, then adding overlapping raters one at a
+    time): continue the confounding found in 16.03 and show it directly; simulations and a few
+    dozen quick fits.
+  * Skip: 16.1 (needs real ratings data, a download), 16.2 and 16.5 (larger new modelling
+    tasks).
 
 ## Chapter 17: Prior specification for regression models: reanalysis of a sleep study (notebooks 17.01-17.04)
 
@@ -254,7 +259,8 @@ these are only listed when the difference changes what the text says.
   simultaneous ECDF band is drawn.
 * Not covered: the distributional lognormal and exgaussian models (fit6-fit9) of `sleep_study.R`,
   which are in the case-study code but not in the book text.
-* Exercises 17.1-17.2: not done yet (to be decided).
+* Exercises 17.1-17.2 not done yet. Suggested to skip: many refits for a lesson that notebooks
+  17.01-17.04 already show.
 
 ## Chapter 18: Predictive model checking and comparison: clinical trial (notebooks 18.01-18.04)
 
@@ -279,7 +285,9 @@ these are only listed when the difference changes what the text says.
 * Deviations: fit_betabinomial2 vs 2b -30.0 (se 10.6), book -34.3 (9.9); fit_betabinomial2b vs
   3b -3.0 (2.8), book -0.9 (2.3).
 * Not done: the Bayes factor with bridge sampling (Section 18.5).
-* Exercises 18.1-18.2: not done yet (to be decided).
+* Exercises not done yet. Suggested:
+  * 18.1 (efficiency of measuring at only one later week): a few refits of the final model.
+  * Skip: 18.2 (latent weekly model, a larger new modelling task).
 
 ## Chapter 19: Building up to a hierarchical model: coronavirus testing (notebooks 19.01-19.04)
 
@@ -293,11 +301,18 @@ these are only listed when the difference changes what the text says.
   could give a cleaner figure.
 * The MRP model (19.04) is fitted to simulated data, as in the book; the simulated data differ
   from R's (other random numbers).
-* Exercises 19.x: not done yet (to be decided).
+* Exercises not done yet. Suggested:
+  * 19.1 + 19.2 (simulated prevalences from 0% to 40%): show why the low prevalence makes the
+    problem hard; about 16 small fits.
+  * Skip: 19.3 (sample size), less important.
 
 ## Chapter 20: Using a fitted model for decision analysis: time series competition (notebook 20.01)
 
 * All results match the book (theta 0.54/0.24/0.22, sigma 0.40, 854 expected correct, sd 10.3,
   about 1 in 200,000 by the normal approximation). Added: the exact Poisson-binomial
   probability, about 1 in 380,000.
-* Exercises 20.1-20.3: not done yet (to be decided).
+* Exercises not done yet. Suggested:
+  * 20.1 (one joint model for slopes and mixture) as a first step to 20.2 (autocorrelation in
+    each series): answers the book's open question whether better slope estimates could reach
+    900 correct.
+  * Skip: 20.3 (estimated means and scales, label switching), less important.
