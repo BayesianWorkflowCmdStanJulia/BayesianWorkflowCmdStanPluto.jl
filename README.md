@@ -47,6 +47,7 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
 * `notebooks/BW/01-Bayesian theory and Bayesian practice.jl`: chapter 1, the sex-ratio example of Section 1.3 (Figure 1.1), a simulation with no effect, and the prior-sensitivity exercise 1.3(b).
 * `notebooks/BW/02-Statistical modeling and workflow.jl`: chapter 2, with simulated data: a joint distribution of predictions (Section 2.1), the four modeling scenarios (Section 2.3) and the cell cultures in dishes of exercise 2.4, including a hierarchical model.
 * `notebooks/BW/03-Computational tools.jl`: chapter 3, the bioassay example of Section 3.5 (pedantic warnings, priors, Figures 3.1 and 3.2, the LD50, a centered version as brms fits it), a simulated-data check (exercise 3.4) and the random allocation game (exercises 3.1 and 3.2).
+* `notebooks/BW/04-Introduction to workflow.jl`: chapter 4, the multiple-choice exam: logistic regressions per item, the answer-key errors, guessing, multilevel and bivariate models, item-response models with discrimination (Figures 4.2–4.16), the simulation experiment of Section 4.4, breaking the model, and exercise 4.2.
 
 Any feedback is appreciated. Please open an issue if you have questions or suggestions.
 
