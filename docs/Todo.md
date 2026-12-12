@@ -229,3 +229,13 @@ these are only listed when the difference changes what the text says.
   from simulations written for this project.
 * Section 15.4 mentions targets and Snakemake; these R/Python pipeline tools are not used here.
 * Exercises: 15.1-15.4 are worked.
+
+## Chapter 16: Coding a series of models: simulated data of movie ratings (notebooks 16.01-16.03)
+
+* `ratings_1.stan` in the book's repository has no prior on `sigma_y`; the notebook uses the
+  normal(0, 2.5) prior of the program printed in the book.
+* Deviation (16.03): in this simulation with genre-dependent rating, `sigma_a` is
+  overestimated (0.70) and `sigma_b` underestimated (0.33), true values 0.5 (book: 0.55 and
+  0.61). The model reduces the genre bias of the raw averages by about 40% but does not
+  remove it, because rater severity and genre are partly confounded.
+* Exercises 16.1-16.x: not done yet (to be decided).

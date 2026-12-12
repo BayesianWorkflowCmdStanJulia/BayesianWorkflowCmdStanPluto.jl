@@ -116,6 +116,10 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/15.04-Making it essentially reproducible.jl`: seeds and Monte Carlo error, floating-point summation order, self-contained scripts run in a fresh Julia process, and recording package, Julia and CmdStan versions.
   * `notebooks/BW/15.05-Making it readable and maintainable.jl`: self-documenting declarations and library functions, and a Stan functions block shared between models.
   * `notebooks/BW/15.06-Exercises.jl`: exercises 15.1-15.4.
+* Chapter 16: Coding a series of models: simulated data of movie ratings
+  * `notebooks/BW/16.01-Model for two movies.jl`: two movies with 2 and 100 ratings (`ratings_1.stan`), and a vectorized against a looped likelihood.
+  * `notebooks/BW/16.02-Extending the model to J movies.jl`: 40 simulated movies, checking estimates against the true values (Figures 16.1, 16.2).
+  * `notebooks/BW/16.03-Item-response model for raters and movies.jl`: movie and rater parameters with balanced and genre-dependent rating patterns, and raw averages against the model (Figures 16.3-16.5).
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 
