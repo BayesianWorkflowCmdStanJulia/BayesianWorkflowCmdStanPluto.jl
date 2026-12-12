@@ -88,6 +88,12 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/11.06-How many digits to report.jl`: MCSE and ESS for the Kilpisjärvi slope, repeated runs, and Figure 11.3.
   * `notebooks/BW/11.08-Exercises.jl`: exercises 11.1, 11.2, 11.5 and 11.8.
   * `notebooks/BW/11.09-Exercises, Gaussian process and HMC.jl`: exercises 11.3-11.4 (a Gaussian process for the NAES 2004 data) and 11.6-11.7 (an HMC sampler in Julia).
+* Chapter 12: Diagnosing and fixing problems with fitting
+  * `notebooks/BW/12.02-Discovering computational challenges.jl`: dependence of optimization on starting values, IWLS against Stan's L-BFGS (Figures 12.2, 12.3).
+  * `notebooks/BW/12.03-Failure modes and steps forward.jl`: improper posteriors, unused and competing parameters, correlations, multimodality, distant initial values, thick tails, the funnel, unconstrained scales (Figures 12.4-12.12).
+  * `notebooks/BW/12.04-Using modeling ideas to address computing problems.jl`: the sum of declining exponentials with and without priors (Figure 12.14), and adding data in the Lotka-Volterra model (Figure 12.15).
+  * `notebooks/BW/12.06-Exercises.jl`: exercises 12.1 and 12.4-12.7.
+  * `notebooks/BW/12.07-Exercises, declining exponentials and treatment error models.jl`: exercises 12.2, 12.3 and 12.8-12.10.
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 

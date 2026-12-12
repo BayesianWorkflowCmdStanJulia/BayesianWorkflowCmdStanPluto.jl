@@ -148,3 +148,28 @@ these are only listed when the difference changes what the text says.
   Sigma_ii, L* would be 134.
 * Exercise 11.3(b) asks for the log posterior density as an R function; it is a Julia
   function here, checked against Stan's lp__.
+
+## Chapter 12: Diagnosing and fixing problems with fitting (notebooks 12.02-12.07)
+
+* Missing data: the book does not give the data of most Section 12.3 examples (separation,
+  constant column, mixture data, Poisson regression, unconstrained scale); they are simulated
+  here, so the numbers differ from the book's, though the qualitative behavior matches.
+* Figure 12.1 (ellipse fits), Figure 12.13 (debugging diagram) and the QR, logistic-curve and
+  variance-simplex reparameterizations of Section 12.4 are not reproduced; stacking of chains
+  (Yao, Vehtari and Gelman 2022) is not implemented.
+* Note (12.02): `glm` is replaced by a Julia IWLS loop; it breaks down from the same starting
+  values (70.4 for start -2, 1e19 for start 5, against 71.9 and 1.5e15 from R's `glm`).
+* Deviation (12.03): the t4 model of the multimodality example has its scale fixed at 1 (the
+  book's summary lists only mu); then R-hat 1.73, bulk-ESS 6, tail-ESS 132 as in the book.
+* Deviation (12.03): the funnel example has 62 years of Kilpisjärvi data, not 71. The
+  centered fit with default settings did not show divergent transitions in this run (book:
+  10%), though its ESS is ten times lower than the noncentered fit's.
+* Deviation (12.04): with normal(0, 1) priors the (0.1, 0.2) sum of exponentials still has 31
+  divergent transitions; the book reports a stable fit. Exercise 12.3 finds normal(0, 0.5)
+  priors give a clean fit.
+* Note (12.04): `underdetermined.R` has a typo that sums four of its eight observations into
+  one value; they are kept separate here.
+* Exercise 12.4(d): no setting with mixing problems was found with the positivity
+  constraints and normal(0, 1) priors.
+* Exercises 12.7 and 12.8-12.10 use marginalized models (latent x, unit effects integrated
+  out); the latent-variable version is shown failing for exercise 12.7 only.
