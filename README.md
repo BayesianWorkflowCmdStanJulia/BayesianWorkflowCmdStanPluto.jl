@@ -45,6 +45,7 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
 
 * `notebooks/BW/00-A first pass through the workflow.jl`: simulated data, prior predictive check, fit, computational checks, posterior predictive check and PSIS-LOO for a linear regression.
 * `notebooks/BW/01-Bayesian theory and Bayesian practice.jl`: chapter 1, the sex-ratio example of Section 1.3 (Figure 1.1), a simulation with no effect, and the prior-sensitivity exercise 1.3(b).
+* `notebooks/BW/02-Statistical modeling and workflow.jl`: chapter 2, with simulated data: a joint distribution of predictions (Section 2.1), the four modeling scenarios (Section 2.3) and the cell cultures in dishes of exercise 2.4, including a hierarchical model.
 
 Any feedback is appreciated. Please open an issue if you have questions or suggestions.
 
