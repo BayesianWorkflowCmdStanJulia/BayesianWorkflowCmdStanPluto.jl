@@ -4,7 +4,7 @@
 
 BayesianWorkflowCmdStanPluto is a Julia project that uses Pluto notebooks to work through the steps of a Bayesian workflow: building a model, checking priors by simulation, fitting, checking the computation, checking the model against the data, and comparing and expanding models.
 
-The notebooks use Stan (the `cmdstan` executable) as the underlying mcmc implementation, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7. Support functions and datasets come from [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BaysianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl). Plots use (Cairo)Makie.jl; model comparison (PSIS-LOO and WAIC) uses PSIS.jl.
+The notebooks use Stan (the `cmdstan` executable) as the underlying mcmc implementation, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7. Support functions and datasets come from [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl). Plots use (Cairo)Makie.jl; model comparison (PSIS-LOO and WAIC) uses PSIS.jl.
 
 ## Usage
 
@@ -17,8 +17,8 @@ The notebooks need:
 
 ```
 $ cd ~/.julia/dev
-$ git clone https://github.com/BaysianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl.git BayesianWorkflowCmdStanPlutoSupport
-$ git clone https://github.com/BaysianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl.git BayesianWorkflowCmdStanPluto
+$ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl.git BayesianWorkflowCmdStanPlutoSupport
+$ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl.git BayesianWorkflowCmdStanPluto
 $ cd BayesianWorkflowCmdStanPluto
 $ julia --project=. -e 'using Pkg; Pkg.instantiate()'
 ```
