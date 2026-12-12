@@ -239,3 +239,19 @@ these are only listed when the difference changes what the text says.
   0.61). The model reduces the genre bias of the raw averages by about 40% but does not
   remove it, because rater severity and genre are partly confounded.
 * Exercises 16.1-16.x: not done yet (to be decided).
+
+## Chapter 17: Prior specification for regression models: reanalysis of a sleep study (notebooks 17.01-17.04)
+
+* All models use one Stan program in place of the `brms` formulas; prior sensitivity uses
+  power-scaling with `importance_weights` and a simple mean-shift measure, not `priorsense`'s
+  cumulative Jensen-Shannon distance.
+* Deviation: the book's results for the narrow normal(0, 1) and t7(0, 1) slope priors (3.8 and
+  9.2) and for the lognormal regression intercept (5.53) are reproduced only when these models
+  are fitted to all ten days instead of days 2-9; the book apparently fitted them to the
+  unfiltered data. The notebooks use the filtered data and explain the difference. With the
+  filtered data the t7 posterior is still prior sensitive.
+* Figure 17.12: the POT uniformity test (Tesso and Vehtari) is not implemented; only the
+  simultaneous ECDF band is drawn.
+* Not covered: the distributional lognormal and exgaussian models (fit6-fit9) of `sleep_study.R`,
+  which are in the case-study code but not in the book text.
+* Exercises 17.1-17.2: not done yet (to be decided).

@@ -120,6 +120,11 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/16.01-Model for two movies.jl`: two movies with 2 and 100 ratings (`ratings_1.stan`), and a vectorized against a looped likelihood.
   * `notebooks/BW/16.02-Extending the model to J movies.jl`: 40 simulated movies, checking estimates against the true values (Figures 16.1, 16.2).
   * `notebooks/BW/16.03-Item-response model for raters and movies.jl`: movie and rater parameters with balanced and genre-dependent rating patterns, and raw averages against the model (Figures 16.3-16.5).
+* Chapter 17: Prior specification for regression models: reanalysis of a sleep study
+  * `notebooks/BW/17.01-Priors for linear models.jl`: the data (Figure 17.1), a prior predictive check (Figure 17.2), and prior sensitivity for weak, narrow normal and narrow t priors on the slope (Figures 17.3, 17.4).
+  * `notebooks/BW/17.02-Priors for linear multilevel models.jl`: varying intercepts, then varying intercepts and slopes with an LKJ prior (Figures 17.5-17.7).
+  * `notebooks/BW/17.03-Priors for generalized linear multilevel models.jl`: lognormal regression and multilevel models, priors on the log scale (Figures 17.8, 17.9).
+  * `notebooks/BW/17.04-Model checking.jl`: PSIS-LOO with refits, predictive intervals, a Student t data model, LOO-PIT and a log-t model with a Jacobian correction (Figures 17.10-17.12).
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 
