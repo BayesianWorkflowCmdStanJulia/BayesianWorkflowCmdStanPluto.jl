@@ -102,6 +102,13 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/13.05-Fitting simpler models.jl`: pinned and softly constrained group-level scales, and fitting a subset of the data.
   * `notebooks/BW/13.08-Exercises.jl`: exercises 13.1, 13.2 (CD4 data) and 13.4.
   * `notebooks/BW/13.09-Exercises, MRP and variational inference.jl`: exercises 13.3 and 13.5-13.7.
+* Chapter 14: Simulation-based calibration checking
+  * `notebooks/BW/14.01-The process of simulation-based calibration checking.jl`: Figure 14.1, SBC for a normal model, and why a single true value is not enough.
+  * `notebooks/BW/14.02-Visual and numerical calibration diagnostics.jl`: rank histograms and ECDF difference plots for six (mis)calibration scenarios (Figures 14.3, 14.4), and the gamma statistic and its power.
+  * `notebooks/BW/14.03-Incorporating calibration checking into workflow.jl`: wide priors and a rejection step, SBC catching a Stan program that uses a variance as a scale, and posterior SBC for NUTS and ADVI.
+  * `notebooks/BW/14.05-Exercises.jl`: exercises 14.1 (reciprocal regression) and 14.2 (bioassay).
+  * `notebooks/BW/14.06-Exercises, SBC for the bioassay model.jl`: exercises 14.3 and 14.4 (prior scales and designs).
+  * `notebooks/BW/14.07-Exercises, SBC for the exam model.jl`: exercise 14.5.
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 

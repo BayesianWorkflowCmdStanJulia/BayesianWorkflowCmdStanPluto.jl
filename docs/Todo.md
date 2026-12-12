@@ -6,6 +6,19 @@ book, by chapter. "Missing data" means the data are not in the book's repository
 naturally differ from the book's, because Julia's random numbers differ from R's;
 these are only listed when the difference changes what the text says.
 
+## Issues found in CmdStan.jl
+
+* `reserve_run` (`src/run/stan.jl`) is slow when a model has many runs. For every new run
+  it reads the whole `model.tmpdir` and then tries `k = 1, 2, ...`, checking each `k`
+  against every file name. With `R` runs already in the directory (about 7 files each),
+  one reservation costs about `R × 7R` string comparisons, so the total over many runs
+  grows like `R³`. In the chapter 14 SBC notebooks (thousands of fits of one model) this
+  turned a 20 s cell into one that did not finish in 20 minutes. Possible fix: scan the
+  file names once, take the largest run number already used for that model and method,
+  and use one more (or keep a counter in the `StanModel`). Workaround in the support
+  package: `sbc_run(...; cleanup = true)` (the default) removes each run's files once
+  its ranks are computed.
+
 ## Chapter 1: Bayesian theory and Bayesian practice
 
 * Exercises: only 1.3(b) is worked.
@@ -189,3 +202,21 @@ these are only listed when the difference changes what the text says.
   `½ log((2πe)^d |Σ|)`; the notebook uses the latter.
 * Exercise 13.7: ADVI's variances are 5-20% above the theoretical mean-field optimum
   (stochastic optimization), still far below the marginal variances.
+
+## Chapter 14: Simulation-based calibration checking (notebooks 14.01-14.07)
+
+* Figures 14.3 and 14.4 use `SBC_example_results("visualizations")` of the R package SBC;
+  here the six scenarios are simulated directly, so the shapes match but not the counts.
+* The SBC helpers (`sbc_run`, `sbc_rank`, `sbc_gamma`, `sbc_gamma_threshold`,
+  `sbc_ecdf_band`, `sbc_plot`) are in the support package. The ECDF band uses the
+  simulation-based gamma threshold, not the exact method of Säilynoja, Bürkner, and Vehtari.
+* Number of simulations: 100-500 per setting (the book suggests up to 1000), to keep each
+  notebook within the test time limit; small miscalibrations can go undetected.
+* Section 14.1's point that a true value at the prior center gives overcoverage is shown
+  with the exact formula for a known sigma; the N = 2 simulation is too close to nominal
+  to show it.
+* Exercises 14.3 and 14.4: some settings fail in one run and pass with other simulations
+  (for example normal(0, 5) priors fail for `a` in 14.06, pass in 14.05); these coincide
+  with divergent transitions in a fraction of the fits.
+* Exercise 14.5: run with the chapter's hyperpriors and with tighter ones, 100 simulations
+  each; only `mu_beta` with the tighter hyperpriors fails (one of 14 checks).
