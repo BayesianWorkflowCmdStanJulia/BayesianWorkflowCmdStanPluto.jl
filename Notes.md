@@ -9,7 +9,7 @@
 
 ```
 # Cd to where you would like to clone to
-$ git clone https://github.com/BayesianWorkflowJulia/BayesianWorkflowCmdStanPluto.jl.git BayesianWorkflowCmdStanPluto
+$ git clone https://github.com/BaysianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl.git BayesianWorkflowCmdStanPluto
 $ cd BayesianWorkflowCmdStanPluto/notebooks
 $ julia
 ```
