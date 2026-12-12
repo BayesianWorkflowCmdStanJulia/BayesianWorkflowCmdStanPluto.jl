@@ -94,6 +94,14 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/12.04-Using modeling ideas to address computing problems.jl`: the sum of declining exponentials with and without priors (Figure 12.14), and adding data in the Lotka-Volterra model (Figure 12.15).
   * `notebooks/BW/12.06-Exercises.jl`: exercises 12.1 and 12.4-12.7.
   * `notebooks/BW/12.07-Exercises, declining exponentials and treatment error models.jl`: exercises 12.2, 12.3 and 12.8-12.10.
+* Chapter 13: Approximate algorithms and approximate models (the chapter has no code; the notebooks illustrate the sections)
+  * `notebooks/BW/13.01-Approximations based on posterior modes.jl`: a Laplace approximation checked and corrected with PSIS, the degenerate joint mode of a hierarchical model, and integrating out its local parameters.
+  * `notebooks/BW/13.02-Variational inference and Pathfinder.jl`: ADVI (mean-field and full-rank) and Pathfinder with Pareto-k checks, multi-path Pathfinder on a bimodal posterior, and Pathfinder initial values for MCMC.
+  * `notebooks/BW/13.03-Simulation-based inference.jl`: ABC rejection sampling against the exact posterior.
+  * `notebooks/BW/13.04-Divide-and-conquer algorithms.jl`: sequential updating with PSIS and a parallel consensus fit.
+  * `notebooks/BW/13.05-Fitting simpler models.jl`: pinned and softly constrained group-level scales, and fitting a subset of the data.
+  * `notebooks/BW/13.08-Exercises.jl`: exercises 13.1, 13.2 (CD4 data) and 13.4.
+  * `notebooks/BW/13.09-Exercises, MRP and variational inference.jl`: exercises 13.3 and 13.5-13.7.
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 

@@ -173,3 +173,19 @@ these are only listed when the difference changes what the text says.
   constraints and normal(0, 1) priors.
 * Exercises 12.7 and 12.8-12.10 use marginalized models (latent x, unit effects integrated
   out); the latent-variable version is shown failing for exercise 12.7 only.
+
+## Chapter 13: Approximate algorithms and approximate models (notebooks 13.01-13.09)
+
+* The chapter has no code or figures with data. Notebooks 13.01-13.05 are illustrations
+  written for this project, not reproductions of the book.
+* Not done: Section 13.3's neural density estimators and amortized inference (no Julia
+  equivalent of BayesFlow is used here); only ABC rejection sampling is shown.
+* Exercise 13.2(a): `lmer`/`display` is replaced by maximum likelihood on the model with the
+  intercepts integrated out (MixedModels.jl is not a dependency). After dropping missing values
+  the data have 1072 observations of 250 children; the book says 1075 and 254.
+* Exercise 13.3: exercise 7.3 (real poststratification table and state-level predictors) was
+  not done, so the population, poststratification table and survey are simulated.
+* Exercise 13.6(a): the book's entropy formula `log |Σ| (2πe)^{d/2}` should be
+  `½ log((2πe)^d |Σ|)`; the notebook uses the latter.
+* Exercise 13.7: ADVI's variances are 5-20% above the theoretical mean-field optimum
+  (stochastic optimization), still far below the marginal variances.
