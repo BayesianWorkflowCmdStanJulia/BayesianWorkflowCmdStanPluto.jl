@@ -82,6 +82,12 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/10.01-Degenerate analyses.jl`: simulations of two degenerate analyses (a post-treatment attention check, control coefficients reported as causal effects).
   * `notebooks/BW/10.05-Simulated-data experimentation.jl`: the hot hand simulations (Figures 10.3, 10.4) and simulated replications of the beauty-and-sex-ratio study (Figures 10.5, 10.6).
   * `notebooks/BW/10.06-Exercises.jl`: exercises 10.1-10.3 (signal-to-noise prior, the significance filter, the hot hand for different numbers of shots).
+* Chapter 11: Fitting statistical models
+  * `notebooks/BW/11.01-The typical set.jl`: the typical set of a 100-dimensional normal (Figure 11.1) and its change under a nonlinear transformation.
+  * `notebooks/BW/11.04-How many chains and iterations.jl`: intervals from independent draws (Figure 11.2), R-hat, bulk and tail ESS and separate-chain coverage for the 8 schools models.
+  * `notebooks/BW/11.06-How many digits to report.jl`: MCSE and ESS for the Kilpisjärvi slope, repeated runs, and Figure 11.3.
+  * `notebooks/BW/11.08-Exercises.jl`: exercises 11.1, 11.2, 11.5 and 11.8.
+  * `notebooks/BW/11.09-Exercises, Gaussian process and HMC.jl`: exercises 11.3-11.4 (a Gaussian process for the NAES 2004 data) and 11.6-11.7 (an HMC sampler in Julia).
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 

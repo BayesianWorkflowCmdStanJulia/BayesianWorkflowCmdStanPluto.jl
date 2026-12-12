@@ -129,3 +129,22 @@ these are only listed when the difference changes what the text says.
   a two-proportion z-test; the original study's exact test is not given in the book.
 * Exercises 10.1-10.3 are worked but have no answers in the book to check against. In 10.2 the
   threshold of 3 standard errors has no steady state.
+
+## Chapter 11: Fitting statistical models (notebooks 11.01-11.09)
+
+* Sections 11.2, 11.3, 11.5 and 11.7 have no examples to reproduce.
+* R-hat, ESS and MCSE are implemented in the support package following Vehtari et al. (2021)
+  and the R package `posterior`; they are not checked against `posterior` itself (R's
+  `posterior` is not installed). R* (Lambert and Vehtari 2022) and nested R-hat are not
+  implemented.
+* Note (11.06): the Kilpisjärvi slope is 1.95 (0.67, 3.28) per century against 1.97
+  (0.673, 3.24) in the book; MCSEs 0.012, 0.032, 0.035 against 0.0127, 0.0363, 0.0325;
+  P(slope > 0) = 0.996 against 0.993. The repeated runs vary like the book's.
+* Deviation (11.08): in exercise 11.5(a), with 1000 draws per chain the rank-normalized
+  R-hat exceeds 1.01 for the normal and t3 chains in only about 20% of replications.
+* Deviation (11.09): the covariance matrix of exercise 11.7 is not symmetric as printed;
+  its last two rows are swapped here. The trajectory length L* is computed as printed,
+  2.25 max Sigma_ii / epsilon (= 398); if the formula is meant with the square root of
+  Sigma_ii, L* would be 134.
+* Exercise 11.3(b) asks for the log posterior density as an R function; it is a Julia
+  function here, checked against Stan's lp__.
