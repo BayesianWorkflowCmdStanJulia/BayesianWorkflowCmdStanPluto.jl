@@ -48,6 +48,12 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
 * `notebooks/BW/02-Statistical modeling and workflow.jl`: chapter 2, with simulated data: a joint distribution of predictions (Section 2.1), the four modeling scenarios (Section 2.3) and the cell cultures in dishes of exercise 2.4, including a hierarchical model.
 * `notebooks/BW/03-Computational tools.jl`: chapter 3, the bioassay example of Section 3.5 (pedantic warnings, priors, Figures 3.1 and 3.2, the LD50, a centered version as brms fits it), a simulated-data check (exercise 3.4) and the random allocation game (exercises 3.1 and 3.2).
 * `notebooks/BW/04-Introduction to workflow.jl`: chapter 4, the multiple-choice exam: logistic regressions per item, the answer-key errors, guessing, multilevel and bivariate models, item-response models with discrimination (Figures 4.2–4.16), the simulation experiment of Section 4.4, breaking the model, and exercise 4.2.
+* Chapter 5, one notebook per section with code:
+  * `notebooks/BW/05.01-Initial models and assumptions.jl`: Sections 5.1–5.5, the Kilpisjärvi linear model (Figure 5.1), the 8 schools model and an expansion, how `~` statements add to the target, censored data, binomial versus negative-binomial sampling.
+  * `notebooks/BW/05.06-Prior distribution.jl`: flat priors on different scales, an informative prior, default priors from meta-analyses of z-scores (Figure 5.4), LKJ priors.
+  * `notebooks/BW/05.09-Prior predictive checking.jl`: Figures 5.5, 5.7 and 5.8, and exercise 5.4.
+  * `notebooks/BW/05.10-Tail behavior.jl`: Figures 5.9–5.13, normal, Cauchy and bias models.
+  * `notebooks/BW/05.11-Exercises.jl`: exercises 5.2, 5.8 and 5.13.
 
 Any feedback is appreciated. Please open an issue if you have questions or suggestions.
 
