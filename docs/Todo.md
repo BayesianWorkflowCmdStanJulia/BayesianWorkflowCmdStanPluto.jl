@@ -280,3 +280,17 @@ these are only listed when the difference changes what the text says.
   3b -3.0 (2.8), book -0.9 (2.3).
 * Not done: the Bayes factor with bridge sampling (Section 18.5).
 * Exercises 18.1-18.2: not done yet (to be decided).
+
+## Chapter 19: Building up to a hierarchical model: coronavirus testing (notebooks 19.01-19.04)
+
+* The Stan programs are those of the book's repository (`coronavirus/*.stan`).
+* Deviation (19.02): the shortest 95% interval for the prevalence with the weak hyperpriors is
+  (0.000, 0.095), book (0.000, 0.160); the long tail is poorly determined (4 divergent
+  transitions). The other entries of Figure 19.3 match.
+* Figure 19.5 uses 10,000 warmup and 10,000 draws per chain instead of 50,000. Many fits have
+  divergent transitions; for tau_sens = 0.01 and tau_spec 0.1-0.3 one chain is stuck (all
+  10,000 transitions divergent). A non-centered parameterization of prior-sensitivity.stan
+  could give a cleaner figure.
+* The MRP model (19.04) is fitted to simulated data, as in the book; the simulated data differ
+  from R's (other random numbers).
+* Exercises 19.x: not done yet (to be decided).

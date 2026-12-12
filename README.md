@@ -130,6 +130,11 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/18.02-Model extension and sensitivity analysis.jl`: posterior predictive and LOO-PIT checks (Figures 18.3-18.5), the beta-binomial model, reliability diagrams (Figure 18.6) and prior sensitivity (Figure 18.7).
   * `notebooks/BW/18.03-Model refinement and treatment effect.jl`: the baseline as a predictor (Figure 18.8) and the treatment effect for a new participant (Figures 18.9-18.11).
   * `notebooks/BW/18.04-Sensitivity to the data model and predictive performance.jl`: normal against beta-binomial models for 4-week and 12-week counts (Figure 18.12), and the predictive value of the treatment variable.
+* Chapter 19: Building up to a hierarchical model: coronavirus testing
+  * `notebooks/BW/19.01-A test with uncertain sensitivity and specificity.jl`: the Santa Clara antibody study with pooled calibration data (Figures 19.1, 19.2), shortest posterior intervals.
+  * `notebooks/BW/19.02-Hierarchical model for varying testing conditions.jl`: hierarchical specificity and sensitivity with weak and strong priors (Figures 19.3, 19.4).
+  * `notebooks/BW/19.03-Prior sensitivity analysis.jl`: the prevalence against the hyperprior scales, 55 MCMC runs (Figure 19.5).
+  * `notebooks/BW/19.04-Extensions of the model.jl`: multilevel regression and poststratification, fitted to simulated data.
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 
