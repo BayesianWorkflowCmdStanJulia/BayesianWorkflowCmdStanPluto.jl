@@ -1,0 +1,62 @@
+# BayesianWorkflowCmdStanPluto.jl
+
+## Purpose
+
+BayesianWorkflowCmdStanPluto is a Julia project that uses Pluto notebooks to work through the steps of a Bayesian workflow: building a model, checking priors by simulation, fitting, checking the computation, checking the model against the data, and comparing and expanding models.
+
+The notebooks use Stan (the `cmdstan` executable) as the underlying mcmc implementation, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7. Support functions and datasets come from [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowJulia/BayesianWorkflowCmdStanPlutoSupport.jl). Plots use (Cairo)Makie.jl; model comparison (PSIS-LOO and WAIC) uses PSIS.jl.
+
+## Usage
+
+The notebooks need:
+
+* Julia 1.11 or later.
+* A CmdStan installation (≥ 2.40). Point CmdStan.jl to it with `ENV["CMDSTAN"]` (or `ENV["JULIA_CMDSTAN_HOME"]`), e.g. in `~/.julia/config/startup.jl`; see the CmdStan.jl README for details.
+
+1. Clone this project and BayesianWorkflowCmdStanPlutoSupport.jl into `~/.julia/dev` and install the dependencies. `Project.toml` finds the support package next to this project (through `[sources]`), so use these folder names:
+
+```
+$ cd ~/.julia/dev
+$ git clone https://github.com/BayesianWorkflowJulia/BayesianWorkflowCmdStanPlutoSupport.jl.git BayesianWorkflowCmdStanPlutoSupport
+$ git clone https://github.com/BayesianWorkflowJulia/BayesianWorkflowCmdStanPluto.jl.git BayesianWorkflowCmdStanPluto
+$ cd BayesianWorkflowCmdStanPluto
+$ julia --project=. -e 'using Pkg; Pkg.instantiate()'
+```
+
+2. Start a Pluto notebook server from an environment that includes `Pluto`:
+
+```
+$ cd notebooks
+$ julia
+
+julia> using Pluto
+julia> Pluto.run()
+```
+
+3. A Pluto page opens in your browser. Select a notebook in the `open a file` entry box, e.g. type `./`, then select a notebook collection and a notebook.
+
+## Using Pluto's package management (or not!)
+
+The notebooks start with `Pkg.activate(expanduser("~/.julia/dev/BayesianWorkflowCmdStanPluto"))`, so they run inside this project's environment instead of Pluto's built-in package manager. This requires the project to be cloned in `~/.julia/dev` as shown above. Switching between notebooks is also much faster this way.
+
+## Notebooks
+
+This project is a work in progress.
+
+* `notebooks/BW/00-A first pass through the workflow.jl`: simulated data, prior predictive check, fit, computational checks, posterior predictive check and PSIS-LOO for a linear regression.
+
+Any feedback is appreciated. Please open an issue if you have questions or suggestions.
+
+## Testing
+
+`test/runtests.jl` runs every notebook, each in its own Julia process, and records one test per notebook:
+
+```
+$ julia --project=. test/runtests.jl
+```
+
+`BWP_NOTEBOOKS` (run only notebooks whose path contains this text), `BWP_NTASKS` (notebooks run at once, default 4) and `BWP_TIMEOUT` (seconds per notebook, default 1200) control the run. The test checks that every cell runs; it does not check plots or interactive behaviour.
+
+## Acknowledgements
+
+This project follows the structure of [StatisticalRethinkingCmdStanPluto.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinkingCmdStanPluto.jl).

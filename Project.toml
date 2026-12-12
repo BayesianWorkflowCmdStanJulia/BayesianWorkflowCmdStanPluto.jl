@@ -1,0 +1,19 @@
+name = "BayesianWorkflowCmdStanPluto"
+authors = "Rob J Goedman (@goedman)"
+
+[deps]
+BayesianWorkflowCmdStanPlutoSupport = "c74c656e-68d2-4dc9-aa87-3a44e1ce6f05"
+CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+CmdStan = "593b3428-ca2f-500c-ae53-031589ec8ddd"
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
+LaTeXStrings = "b964fa9f-0449-5b57-a5c2-d3ea65f4040f"
+PlutoUI = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
+StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
+
+[sources]
+BayesianWorkflowCmdStanPlutoSupport = {path = "../BayesianWorkflowCmdStanPlutoSupport"}
+
+[compat]
+julia = "1.11"
