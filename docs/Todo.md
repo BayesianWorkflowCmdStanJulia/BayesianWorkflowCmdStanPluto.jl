@@ -220,3 +220,12 @@ these are only listed when the difference changes what the text says.
   with divergent transitions in a fraction of the fits.
 * Exercise 14.5: run with the chapter's hyperpriors and with tighter ones, 100 simulations
   each; only `mu_beta` with the tighter hyperpriors fails (one of 14 checks).
+
+## Chapter 15: Statistical modeling as software development (notebooks 15.01-15.06)
+
+* The chapter has no code. All notebooks are illustrations written for this project.
+* Section 15.1 names its two off-label examples (a logarithm applied to negative data, a prior
+  whose strength changes with the dimension) without working them out; the numbers in 15.01 are
+  from simulations written for this project.
+* Section 15.4 mentions targets and Snakemake; these R/Python pipeline tools are not used here.
+* Exercises: 15.1-15.4 are worked.

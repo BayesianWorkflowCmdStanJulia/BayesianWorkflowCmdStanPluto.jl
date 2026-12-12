@@ -109,6 +109,13 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/14.05-Exercises.jl`: exercises 14.1 (reciprocal regression) and 14.2 (bioassay).
   * `notebooks/BW/14.06-Exercises, SBC for the bioassay model.jl`: exercises 14.3 and 14.4 (prior scales and designs).
   * `notebooks/BW/14.07-Exercises, SBC for the exam model.jl`: exercise 14.5.
+* Chapter 15: Statistical modeling as software development (the chapter has no code; the notebooks illustrate the sections)
+  * `notebooks/BW/15.01-Writing code for single or multiple uses.jl`: a single-use Stan program against one with the data size and prior as data, off-label use of a log transform, a prior whose strength grows with the number of predictors, and a notebook line turned into a checked, documented function.
+  * `notebooks/BW/15.02-Version control.jl`: git in a temporary repository (commits, a tag for a report, diff, recovering an old version and fitting both versions), and a provenance record for the project's own repositories.
+  * `notebooks/BW/15.03-Testing as you go.jl`: tests for a standardization function and for an Euler solver against an exact solution.
+  * `notebooks/BW/15.04-Making it essentially reproducible.jl`: seeds and Monte Carlo error, floating-point summation order, self-contained scripts run in a fresh Julia process, and recording package, Julia and CmdStan versions.
+  * `notebooks/BW/15.05-Making it readable and maintainable.jl`: self-documenting declarations and library functions, and a Stan functions block shared between models.
+  * `notebooks/BW/15.06-Exercises.jl`: exercises 15.1-15.4.
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 
