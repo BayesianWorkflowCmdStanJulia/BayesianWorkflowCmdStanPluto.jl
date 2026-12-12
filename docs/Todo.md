@@ -316,3 +316,20 @@ these are only listed when the difference changes what the text says.
     each series): answers the book's open question whether better slope estimates could reach
     900 correct.
   * Skip: 20.3 (estimated means and scales, label switching), less important.
+
+## Chapter 21: Posterior predictive checking: stochastic learning in dogs (notebooks 21.01-21.03)
+
+* All six models are Stan programs with the `brms` priors of `dogs.R` (the book mixes `brms`
+  and Stan). Likelihood over trials 2-25 as in `dogs.R`.
+* Possible bug in the book's `dogs_5.stan`: `z * diag_pre_multiply(sigma, L)` gives the dog
+  parameters the covariance L' diag(sigma^2) L instead of diag(sigma) L L' diag(sigma), so
+  `sigma_logit_ab` and `Omega_logit_ab` are not exactly the scales and correlation. The
+  notebooks transpose the product.
+* Stan crashed (Eigen assertion) on `(L * L')[1, 2]` in generated quantities; `L[2, 1]` is used.
+* Results match the book: LOO -12.0/-3.9/-3.0 vs -12.2/-4.4/-3.5. Leave-future-out: -0.6 (se
+  3.5), book -2.2 (3.4).
+* Deviation: in the single 30-dog simulation (Figure 21.13) a third of the 50% intervals
+  contain the true values (book: about half).
+* Prior sensitivity uses the mean-shift measure, not `priorsense`; calibration and PAV residual
+  plots use own PAV code, not `reliabilitydiag`.
+* Exercises 21.1-21.5: not done yet (to be decided).
