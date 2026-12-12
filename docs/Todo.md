@@ -255,3 +255,28 @@ these are only listed when the difference changes what the text says.
 * Not covered: the distributional lognormal and exgaussian models (fit6-fit9) of `sleep_study.R`,
   which are in the case-study code but not in the book text.
 * Exercises 17.1-17.2: not done yet (to be decided).
+
+## Chapter 18: Predictive model checking and comparison: clinical trial (notebooks 18.01-18.04)
+
+* The data are converted from the vectors in `nabiximols.R` to
+  `data/nabiximols/nabiximols.csv` of the support package.
+* All models use one Stan program in place of the `brms` formulas (normal, binomial,
+  beta-binomial; centered predictors as in `brms`).
+* PSIS-LOO: observations with Pareto k > 0.7 are refitted without the observation (like
+  `reloo`); the book uses moment matching. The binomial model's 112 high-k values are not
+  refitted (as in the book, the difference is far too large to matter).
+* Prior sensitivity uses the mean-shift measure of notebook 08.05, not `priorsense`'s CJS
+  gradient. With the wider priors this measure still flags phi slightly; the book finds no
+  conflict.
+* Reliability diagrams: own PAV recalibration and a resampling consistency band, in place of the
+  `reliabilitydiag` package.
+* Predictions for a new participant draw the new varying intercept from the normal population
+  distribution (`brms` resamples existing participants by default). The book's "90% probability
+  of smaller cu" at week 12 corresponds to P(difference <= 0) = 0.90; strictly smaller is 0.55,
+  because many differences are exactly 0. The notebook shows both.
+* Figure 18.10 uses two KDE bandwidths and a histogram in place of ggplot2/ggdist; dot plots
+  are not drawn.
+* Deviations: fit_betabinomial2 vs 2b -30.0 (se 10.6), book -34.3 (9.9); fit_betabinomial2b vs
+  3b -3.0 (2.8), book -0.9 (2.3).
+* Not done: the Bayes factor with bridge sampling (Section 18.5).
+* Exercises 18.1-18.2: not done yet (to be decided).
