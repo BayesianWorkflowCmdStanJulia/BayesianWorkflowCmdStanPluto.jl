@@ -72,6 +72,14 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/08.04-Influence of individual data points.jl`: pointwise LOO comparison for the arsenic wells data (Figure 8.10) and the influence of moving or removing a point.
   * `notebooks/BW/08.05-Influence of likelihood and prior information.jl`: power-scaling sensitivity for the sleep study (Figure 8.11), static sensitivity, the prior on R² (Figure 8.13).
   * `notebooks/BW/08.06-Exercises.jl`: exercises 8.1-8.6.
+* Chapter 9, one notebook per section with code:
+  * `notebooks/BW/09.03-Visualizing models in relation to each other.jl`: SATE and PATE across a series of models (Figure 9.1) and a small multiverse analysis.
+  * `notebooks/BW/09.04-Model selection using predictive performance.jl`: LOO comparisons with the normal approximation for primate milk, the sleep study and the roaches.
+  * `notebooks/BW/09.06-Stacking and predictive model averaging.jl`: stacking weights and the prior sensitivity of marginal likelihoods.
+  * `notebooks/BW/09.07-Model expansion.jl`: building up a multilevel model, the t model as continuous expansion, and R2D2 priors.
+  * `notebooks/BW/09.08-Exercises.jl`: exercises 9.2 and 9.5-9.7 (pharmacokinetic ODE models).
+
+Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 
 Any feedback is appreciated. Please open an issue if you have questions or suggestions.
 

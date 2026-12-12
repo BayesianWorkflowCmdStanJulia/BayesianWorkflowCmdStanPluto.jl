@@ -1,0 +1,117 @@
+# Todo
+
+Parts of the book not (yet) covered by the notebooks, and results that deviate from the
+book, by chapter. "Missing data" means the data are not in the book's repository
+(`avehtari/Bayesian-Workflow`) or not otherwise at hand. Results from simulated data
+naturally differ from the book's, because Julia's random numbers differ from R's;
+these are only listed when the difference changes what the text says.
+
+## Chapter 1: Bayesian theory and Bayesian practice
+
+* Exercises: only 1.3(b) is worked.
+* Deviation: the book's script `sexratio.R` passes `mu_a = 45.8`, while the text and the
+  figure use 48.8; the notebook follows the text.
+
+## Chapter 2: Statistical modeling and workflow
+
+* Missing data: the chapter has no code or data in the book's repository. The notebook
+  illustrates its ideas with simulated data (the election-forecast example is not reproduced).
+* Exercises: only 2.4 is worked.
+
+## Chapter 3: Computational tools
+
+* Exercises: 3.1, 3.2 and 3.4 are worked; 3.3, 3.5 and 3.6 are not.
+
+## Chapter 4: Introduction to workflow
+
+* Exercises: only 4.2 is worked.
+* Deviation: the simulated exam differs from the book's. Here the 90% intervals for
+  sigma_alpha and sigma_beta lie above the true values (in the book all four contain them).
+* Deviation: the flat-prior fits for items G/T fail in CmdStan ("Numerical overflow in metric
+  adaptation"); the notebook uses `throw_on_error=false` and shows the last log line.
+* Deviation: the fit of the IRT model to the real data has 4 divergent transitions.
+* Deviation: in the book the chains of the last simulation do not mix (R-hat 1.15, ESS < 50);
+  with this simulated dataset they do, so the problem the book shows is not reproduced.
+
+## Chapter 5: Building and checking models (notebooks 05.01-05.11)
+
+* Not reproduced: the 2022 Kilpisjärvi series; the repository has 1952-2013, which is used.
+* Deviation (05.06): for y = 0 with a uniform prior on logit(theta), the book gives a 90%
+  interval of about (-193, -72) for log10(theta); numerically it is (-198, -11), with
+  median -71. The book's upper end is probably the median.
+* Deviation (05.01): the 95% interval for mu in the 8 schools model is (-2, 19), the book
+  has roughly (0, 16).
+* Deviation (05.06): the mixture fits to the OSC replication and Cochrane z-values differ
+  somewhat from the book's. One outcome per Cochrane study was chosen at random
+  (`Xoshiro(123)`), while the book's selection is unknown.
+* Exercises: 5.2, 5.8 and 5.13 are worked; the other ten are not.
+
+## Chapter 6: Using simulation (notebooks 06.01-06.05)
+
+* Deviation (06.04): the text says the exam scores have sd 10 around the true ability, but the
+  code and the numbers in the text use sd 5; the notebook follows the code. The text's formula
+  for treatment assignment lacks a minus sign.
+* Deviation (06.04): nonlinear relation with unbalanced assignment: this simulated dataset
+  gives 9.7 ± 1.0, the book's 7.3 ± 0.9. Over 1000 replications the least squares estimate
+  averages 8.1, so the bias is real but the book's dataset is on the low side.
+* Missing data: exercise 6.5 (Pew survey, Stata `.dta` file) is not worked; neither are the
+  exercises other than 6.4, 6.6, 6.7 and 6.8.
+
+## Chapter 7: Prediction, generalization, and causal inference (notebooks 07.01-07.05)
+
+* Missing data: the school vouchers MRP example (Figures 7.2-7.6) uses survey data that are
+  not in the repository; 07.01 uses a simulated MRP example instead.
+* Not in the book's code, written from the text: the MRP example, the direct and indirect
+  effects example, and all of Section 7.3 (sign probabilities, decision rule, ORBITA).
+* Deviation (07.02): SATE -1.09 and PATE -0.71 for the linear model (book -0.96 and -0.60),
+  the quadratic model -1.17 and -0.76 (book -1.01 and -0.61). The simulated data differ;
+  the notebook shows the true values for its data.
+* Deviation (07.02): in the logistic model b3 is about -13 (book -20); SATE and PATE agree
+  with the book (-0.43 and -0.30 versus -0.42 and -0.29).
+* Deviation (07.05, exercise 7.4): cash versus gift incentives comes out uncertain even in
+  sign, while Gelman, Stevens and Chan (2003) found cash better.
+* Missing data/not done: exercises 7.3 (MRP on real data) and 7.5 (Aché hunting data, in the
+  repository but not used yet).
+
+## Chapter 8: Visualizing and checking fitted models (notebooks 08.01-08.06)
+
+* Missing data: Figures 8.1 and 8.2 (2016 gender gap, Ghitza and Gelman 2020) and Figure 8.12
+  (toxicology static sensitivity; the book's repository says the code is lost).
+* Missing data: Figure 8.7 and 8.8 (roach rootogram and PAV calibration plots) are not made
+  here; the roaches data are now in the support package (chapter 9), so this could be added.
+  PAV-adjusted calibration plots are not implemented.
+* Missing data: Figure 8.9 uses the Nabiximols data (Chapter 18); 08.03 uses simulated data
+  of the same shape.
+* Not implemented: the POT-uniformity test (Tesso and Vehtari 2026) and the Shapley-value
+  emphasis of PIT-ECDF plots; the notebooks show a simultaneous 95% band (Säilynoja et al.
+  2022) instead.
+* Not implemented: the `priorsense` CJS-based sensitivity diagnostic; 08.05 uses a simpler
+  measure (shift of the posterior mean between alpha = 0.8 and 1.25, in posterior sd).
+* Deviation: Figure 8.10's caption attributes the poor predictions to model 2; with the models
+  labelled as in the book's code it is model 1 (linear arsenic). The elpd difference matches
+  (16.36 ± 4.43 versus 16.4 ± 4.4).
+* Figure 8.13 shows only the prior R², not the posterior for the student grades data
+  (Chapter 28).
+* Exercise 8.6(b) needs NBA data from other seasons.
+* Exercise 8.6(a) assumes 30 games played by 27 December 2023 (the data do not give it).
+
+## Chapter 9: Comparing and improving models (notebooks 09.03-09.08)
+
+* Missing data: Figure 9.2 (multiverse analysis of Niederlová et al. 2019; data on Zenodo,
+  record 3243264) and Figure 9.3 are not reproduced; 09.03 shows a small multiverse for the
+  Figure 9.1 example instead.
+* Sections 9.1, 9.2 and 9.5 have no examples to reproduce.
+* Not implemented: moment matching for PSIS-LOO; 09.04 refits exactly for all observations
+  with Pareto k > 0.7 (like `reloo`), also where the book used moment matching.
+* Not implemented: projection predictive variable selection (Section 9.6, Chapter 28).
+* Deviation (09.04): the roaches spline model M4 is better than M3 by 6.9 ± 3.1 here, against
+  2.4 ± 3.0 in the book. The book's `brms` thin-plate spline is replaced by a penalized cubic
+  B-spline with three interior knots, so the models differ.
+* Deviation (09.04): the M4 coefficient intervals for the milk data are reported on the
+  standardized scale; the book's (1.1, 3.7) and (-0.12, -0.04) are on other scales that are
+  not stated.
+* Note (09.04): the other comparisons agree with the book within about 2 elpd units (milk,
+  sleep study, roaches M1/M2); default `brms`/`rstanarm` priors are approximated.
+* Missing data: exercise 9.1 (builds on exercise 6.5, Pew survey data in Stata format, and needs
+  the 2004 election results) and exercises 9.3-9.4 (data of Lei, Gelman and Ghitza 2017) are
+  not worked.
