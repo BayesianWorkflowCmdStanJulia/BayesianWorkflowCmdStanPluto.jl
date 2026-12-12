@@ -60,6 +60,11 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/06.03-Measurement error experiment.jl`: Figure 6.3 and exercise 6.10(e).
   * `notebooks/BW/06.04-Simulating a process and inference.jl`: balanced and unbalanced treatment assignment with linear and nonlinear outcomes (Figures 6.4–6.6), with a 1000-replication check.
   * `notebooks/BW/06.05-Exercises.jl`: exercises 6.4, 6.6 and 6.7–6.8.
+* Chapter 7, one notebook per section with code:
+  * `notebooks/BW/07.01-Poststratification.jl`: average predictive comparisons (Figure 7.1) and a simulated example of multilevel regression and poststratification.
+  * `notebooks/BW/07.02-Causal inference as generalization.jl`: SATE and PATE by regression and poststratification (Figures 7.7 and 7.8), linear, quadratic and logistic models, direct and indirect effects, exercise 7.1.
+  * `notebooks/BW/07.03-From inference to decision.jl`: sign probabilities under different priors, a decision rule, and the ORBITA study with the Cochrane default prior.
+  * `notebooks/BW/07.05-Exercises.jl`: exercises 7.2 (type S and M errors) and 7.4 (survey incentives).
 
 Any feedback is appreciated. Please open an issue if you have questions or suggestions.
 
