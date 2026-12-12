@@ -78,6 +78,10 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/09.06-Stacking and predictive model averaging.jl`: stacking weights and the prior sensitivity of marginal likelihoods.
   * `notebooks/BW/09.07-Model expansion.jl`: building up a multilevel model, the t model as continuous expansion, and R2D2 priors.
   * `notebooks/BW/09.08-Exercises.jl`: exercises 9.2 and 9.5-9.7 (pharmacokinetic ODE models).
+* Chapter 10: Statistical inference and scientific inference
+  * `notebooks/BW/10.01-Degenerate analyses.jl`: simulations of two degenerate analyses (a post-treatment attention check, control coefficients reported as causal effects).
+  * `notebooks/BW/10.05-Simulated-data experimentation.jl`: the hot hand simulations (Figures 10.3, 10.4) and simulated replications of the beauty-and-sex-ratio study (Figures 10.5, 10.6).
+  * `notebooks/BW/10.06-Exercises.jl`: exercises 10.1-10.3 (signal-to-noise prior, the significance filter, the hot hand for different numbers of shots).
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 

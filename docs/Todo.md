@@ -115,3 +115,17 @@ these are only listed when the difference changes what the text says.
 * Missing data: exercise 9.1 (builds on exercise 6.5, Pew survey data in Stata format, and needs
   the 2004 election results) and exercises 9.3-9.4 (data of Lei, Gelman and Ghitza 2017) are
   not worked.
+
+## Chapter 10: Statistical inference and scientific inference (notebooks 10.01-10.06)
+
+* Sections 10.1-10.4 are conceptual and have no code. 10.01 adds two small simulations of
+  the degenerate analyses Section 10.1 describes; they are not in the book.
+* Not reproduced: Figures 10.1 and 10.2 (diagrams of the scientific workflow).
+* Note (10.05): the hot hand results match the book (46%/54%, 57%/43%, 49%/51%, about equal
+  at 0.5 ± 0.115); least squares gives y = 49.4 + 1.5 x as in Figure 10.5.
+* Deviation (10.05): the book's `sexratio.R` uses `mu_a = 45.8` for the informative prior;
+  the notebook uses 48.8, the value in the text (Section 1.3).
+* Note (10.05): the significance test of the top attractiveness category against the rest is
+  a two-proportion z-test; the original study's exact test is not given in the book.
+* Exercises 10.1-10.3 are worked but have no answers in the book to check against. In 10.2 the
+  threshold of 3 standard errors has no steady state.
