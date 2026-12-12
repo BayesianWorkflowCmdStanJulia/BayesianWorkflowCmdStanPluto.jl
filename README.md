@@ -135,6 +135,8 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/19.02-Hierarchical model for varying testing conditions.jl`: hierarchical specificity and sensitivity with weak and strong priors (Figures 19.3, 19.4).
   * `notebooks/BW/19.03-Prior sensitivity analysis.jl`: the prevalence against the hyperprior scales, 55 MCMC runs (Figure 19.5).
   * `notebooks/BW/19.04-Extensions of the model.jl`: multilevel regression and poststratification, fitted to simulated data.
+* Chapter 20: Using a fitted model for decision analysis: mixture model for time series competition
+  * `notebooks/BW/20.01-Mixture model for a time series competition.jl`: the data (Figures 20.1, 20.2), a mixture model for the least squares slopes, and the decision whether to enter the competition.
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 

@@ -294,3 +294,10 @@ these are only listed when the difference changes what the text says.
 * The MRP model (19.04) is fitted to simulated data, as in the book; the simulated data differ
   from R's (other random numbers).
 * Exercises 19.x: not done yet (to be decided).
+
+## Chapter 20: Using a fitted model for decision analysis: time series competition (notebook 20.01)
+
+* All results match the book (theta 0.54/0.24/0.22, sigma 0.40, 854 expected correct, sd 10.3,
+  about 1 in 200,000 by the normal approximation). Added: the exact Poisson-binomial
+  probability, about 1 in 380,000.
+* Exercises 20.1-20.3: not done yet (to be decided).
