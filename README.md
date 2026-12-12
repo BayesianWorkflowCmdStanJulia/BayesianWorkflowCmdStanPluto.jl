@@ -54,6 +54,12 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/05.09-Prior predictive checking.jl`: Figures 5.5, 5.7 and 5.8, and exercise 5.4.
   * `notebooks/BW/05.10-Tail behavior.jl`: Figures 5.9–5.13, normal, Cauchy and bias models.
   * `notebooks/BW/05.11-Exercises.jl`: exercises 5.2, 5.8 and 5.13.
+* Chapter 6, one notebook per section with code:
+  * `notebooks/BW/06.01-Simulation to express inference.jl`: propagating uncertainty with posterior draws (Figure 6.1), three kinds of replication for the 8 schools.
+  * `notebooks/BW/06.02-Point estimates and uncertainties.jl`: the rats data with flat, weak and constrained priors, the curve at the posterior mean versus the posterior mean curve (Figure 6.2), univariate summaries.
+  * `notebooks/BW/06.03-Measurement error experiment.jl`: Figure 6.3 and exercise 6.10(e).
+  * `notebooks/BW/06.04-Simulating a process and inference.jl`: balanced and unbalanced treatment assignment with linear and nonlinear outcomes (Figures 6.4–6.6), with a 1000-replication check.
+  * `notebooks/BW/06.05-Exercises.jl`: exercises 6.4, 6.6 and 6.7–6.8.
 
 Any feedback is appreciated. Please open an issue if you have questions or suggestions.
 
