@@ -65,6 +65,13 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/07.02-Causal inference as generalization.jl`: SATE and PATE by regression and poststratification (Figures 7.7 and 7.8), linear, quadratic and logistic models, direct and indirect effects, exercise 7.1.
   * `notebooks/BW/07.03-From inference to decision.jl`: sign probabilities under different priors, a decision rule, and the ORBITA study with the Cochrane default prior.
   * `notebooks/BW/07.05-Exercises.jl`: exercises 7.2 (type S and M errors) and 7.4 (survey incentives).
+* Chapter 8, one notebook per section with code:
+  * `notebooks/BW/08.01-Displaying high-dimensional inference.jl`: exploring the 40,000 simulations of the Fivethirtyeight 2020 election forecast (Figures 8.3 and 8.4).
+  * `notebooks/BW/08.02-Posterior predictive checking.jl`: simple graphical checks (Figure 8.5), PIT checks for the Kilpisjärvi model (Figure 8.6), and prior and posterior replications in a hierarchical model.
+  * `notebooks/BW/08.03-Cross validation checking.jl`: posterior PIT against LOO-PIT for a flexible hierarchical count model (Figure 8.9), on simulated data.
+  * `notebooks/BW/08.04-Influence of individual data points.jl`: pointwise LOO comparison for the arsenic wells data (Figure 8.10) and the influence of moving or removing a point.
+  * `notebooks/BW/08.05-Influence of likelihood and prior information.jl`: power-scaling sensitivity for the sleep study (Figure 8.11), static sensitivity, the prior on R² (Figure 8.13).
+  * `notebooks/BW/08.06-Exercises.jl`: exercises 8.1-8.6.
 
 Any feedback is appreciated. Please open an issue if you have questions or suggestions.
 
