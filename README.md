@@ -41,7 +41,14 @@ The notebooks start with `Pkg.activate(expanduser("~/.julia/dev/BayesianWorkflow
 
 ## Notebooks
 
-This project is a work in progress. The notebooks follow *Bayesian Workflow* (Gelman, Vehtari, McElreath et al., CRC Press, 2026) and use the book's code and data from its [GitHub repository](https://github.com/avehtari/Bayesian-Workflow).
+The notebooks follow *Bayesian Workflow* (Gelman, Vehtari, McElreath et al., CRC Press, 2026) and use the book's code and data from its [GitHub repository](https://github.com/avehtari/Bayesian-Workflow).
+
+Covered so far, in 110 notebooks:
+
+* Part 1, From Bayesian inference to Bayesian workflow (Chapters 1-4): one notebook per chapter, with the main examples and a few exercises.
+* Part 2, Statistical workflow (Chapters 5-10), and Part 3, Computational workflow (Chapters 11-15): one notebook per section with code; Chapters 13 and 15 have no code in the book, and their notebooks illustrate the sections.
+* Part 4, Case studies (Chapters 16-31): one notebook per main part of each case study, with the book's models and figures.
+* Not covered: Appendices A and B, and most exercises of Chapters 5-31 (listed in [docs/Todo.md](docs/Todo.md) as not done yet).
 
 * `notebooks/BW/00-A first pass through the workflow.jl`: simulated data, prior predictive check, fit, computational checks, posterior predictive check and PSIS-LOO for a linear regression.
 * `notebooks/BW/01-Bayesian theory and Bayesian practice.jl`: chapter 1, the sex-ratio example of Section 1.3 (Figure 1.1), a simulation with no effect, and the prior-sensitivity exercise 1.3(b).
