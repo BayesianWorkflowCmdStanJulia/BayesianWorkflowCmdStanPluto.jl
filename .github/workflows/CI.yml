@@ -38,7 +38,7 @@ jobs:
           - { name: '24', filter: 'BW/24', ntasks: '1' }   # compiling roaches.stan twice at once crashed g++
           - { name: '25', filter: 'BW/25' }
           - { name: '26', filter: 'BW/26' }
-          - { name: '27', filter: 'BW/27' }
+          - { name: '27-29', filter: 'BW/2[7-9]' }
     env:
       CMDSTAN: ${{ github.workspace }}/.cmdstan/cmdstan-${{ matrix.cmdstan }}
       BWP_NOTEBOOKS: ${{ matrix.chapters.filter }}

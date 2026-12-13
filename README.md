@@ -165,6 +165,10 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/27.02-Gaussian process models and the inference workflow.jl`: Hilbert space GP models 1-4 with optimization, Laplace, short MCMC and Pathfinder initialization (Figures 27.8-27.13).
   * `notebooks/BW/27.03-Special days and priors for the day-of-year effects.jl`: models 5-8 with day-of-year and floating special-day effects, normal, Student-t and regularized horseshoe priors, PSIS-LOO (Figures 27.14-27.15).
   * `notebooks/BW/27.04-The final model.jl`: the Student-t model with longer chains (Figure 27.16).
+* Chapter 28: Models for regression coefficients and variable selection: Student grades
+  * `notebooks/BW/28.01-Priors for regression coefficients.jl`: flat, wide normal, scaled normal, regularized horseshoe and R2D2 priors; implied priors on R², posterior and LOO-R², LOO comparison (Figures 28.1-28.3).
+  * `notebooks/BW/28.02-Marginal posteriors and model checking.jl`: marginal posteriors with the R2D2 prior, nearly collinear coefficients, posterior predictive and LOO-PIT checks (Figures 28.4-28.6).
+  * `notebooks/BW/28.03-Projection predictive variable selection.jl`: projection predictive variable selection for the math and Portuguese grades, implemented for the Gaussian model (Figures 28.8-28.14).
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 

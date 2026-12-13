@@ -451,3 +451,27 @@ these are only listed when the difference changes what the text says.
   poorly (R-hat 1.34 and 1.22, bulk ESS about 10) and 62% of the iterations hit the maximum treedepth.
 * Run times: about 1, 3.5, 9.5 and 14 minutes.
 * Exercises 27.1-27.7: not done yet (to be decided).
+
+## Chapter 28: Variable selection, student grades (notebooks 28.01-28.03)
+
+* Data: `student/student-merged-all.csv` of the book's repository (382 math and 657 Portuguese students, as
+  in the book). In this file the course-related predictors (traveltime to absences) appear to be those of
+  the Portuguese course: failures correlates -0.17 with the median math grade (-0.37 in the original math
+  data). The copy in ROS-Examples has math-specific values but gives 407 math students. This likely
+  explains the differences for math below.
+* The brms models are written in Stan (flat/normal, regularized horseshoe and R2D2 priors, brms' default
+  priors for the intercept and sigma). The horseshoe model uses adapt_delta 0.95 (a few divergences at 0.8).
+* Flat prior: Bayesian R2 0.28 and LOO-R2 0.14 (book 0.32 and 0.19).
+* The implied priors on R2 are computed from independent prior draws instead of sampling the prior with
+  Stan. LOO comparison as in the book: scaled normal -0.0 (1.2), horseshoe -1.1 (0.2), wide normal -3.9
+  (2.6) (book -0.4 (1.6), -0.5 (0.5), -4.1 (2.6)); R2D2 better than wide normal with probability 0.93 (0.94).
+* LOO-PIT: the simultaneous ECDF band is used instead of bayesplot's POT test.
+* projpred is replaced by a Gaussian projection (least squares on each of 400 thinned draws), forward
+  search on the posterior mean fit, and a validated search over all LOO folds (the book uses subsampling
+  LOO with 50 folds and the difference estimator). Suggested size: smallest size within one SE of the
+  reference model.
+* Math: the search starts with Medu (book: failures) and 6 predictors are suggested (book: 4).
+  Portuguese: R2 0.34 and LOO-R2 0.31 (book 0.31 and 0.27); 7 predictors as in the book, including
+  failures, Medu and schoolsup.
+* Not done: re-running MCMC with the selected predictors (Section 28.5, "Using the selected model").
+* Exercises 28.1-28.2: not done yet (to be decided).
