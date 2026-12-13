@@ -4,13 +4,13 @@
 using Markdown
 using InteractiveUtils
 
-# ╔═╡ ee63c5bf-d2db-4862-a948-ecc1b139d45f
+# ╔═╡ a74f51c1-1980-42bf-bb8b-489d4fd359ec
 using Pkg
 
-# ╔═╡ 46498a81-a175-4fec-9066-81a78a308118
+# ╔═╡ c6d650bf-1665-4912-acb9-ff778414cf65
 Pkg.activate(expanduser("~/.julia/dev/BayesianWorkflowCmdStanPluto"))
 
-# ╔═╡ d7cc8133-a7ec-4c15-b56d-e7b733ec8a13
+# ╔═╡ c6b20ba1-5d67-4bef-8734-d0d3225f5fb0
 begin
 	# Graphics related packages
 	using CairoMakie
@@ -19,21 +19,21 @@ begin
 	using BayesianWorkflowCmdStanPlutoSupport
 end
 
-# ╔═╡ 912fb857-88f6-4286-9aba-b4e7a025fa7f
+# ╔═╡ 6d34c06a-c283-4646-b1c7-fefdfb50560b
 md" ## Chapter 23.6 - Debugging a model, World Cup football: evaluating models based on predictive accuracy."
 
-# ╔═╡ 1764a7c6-518b-4edb-90c8-9aeb18530c0a
+# ╔═╡ d55680b9-068e-4fb6-bf92-bf011f6549c1
 md" ##### Set page layout for notebook."
 
-# ╔═╡ c9e499cf-b4de-4cfe-9603-c5d3519ded47
+# ╔═╡ 8e9307cb-79f0-4676-8fdf-4ca5a9db1be9
 notebook_layout()
 
-# ╔═╡ dac393cc-e86f-4478-bfb8-5647bca6517d
+# ╔═╡ 641d46c8-20a4-437e-a1d9-55390ddd664d
 md"""
 Section 23.6 of the book: comparing continuous and discrete models with PSIS-LOO, which needs comparable log scores (probabilities, approximated for continuous models by the midpoint rule or by integrating over the rounding interval, with the Jacobian for the square-root models), the interpretable mean predictive probability of the discrete models, and Poisson models.
 """
 
-# ╔═╡ b9ecd275-1e64-45a8-b41a-a9d0a58c4d05
+# ╔═╡ beb62193-3b30-4db3-8f78-bbd310941af5
 begin
 	powerindex = CSV.read(bw_datadir("world_cup", "soccerpowerindex.csv"), DataFrame)
 	teamnames = powerindex.team                    # in order of the prior ranking, Brazil first
@@ -48,7 +48,7 @@ begin
 	(teams = wc_data.N_teams, games = wc_data.N_games, prior_score_range = extrema(prior_score))
 end
 
-# ╔═╡ 36935cf7-08ca-4db2-90a6-fe31eda3983f
+# ╔═╡ 4b910659-971e-4c43-8c7f-c41c44ff02f8
 begin
 	draws(post, name, n) = Matrix(post[:, ["$name.$i" for i in 1:n]])
 	# team abilities, mean ± 1 sd, teams in order of the prior ranking from the top
@@ -75,20 +75,23 @@ begin
 	wc_summary(fit, vars) = filter(r -> r.name in vars, fit_summary(fit))[:, [:name, :Mean, :StdDev, :R_hat, :ESS_bulk]]
 end;
 
-# ╔═╡ 0e28829a-8232-44ae-a5e1-670a8bf66dd5
+# ╔═╡ 3bfcdfa9-c954-4555-aea1-a2740216f93e
 begin
-	loo_of(fit) = psisloo(Matrix(posterior_df(fit)[:, ["log_lik.$i" for i in 1:64]]))
+	# draws of the chains that finished (a chain that stops early has no "Elapsed" timing in its CSV)
+	finished_chains_df(fit) = reduce(vcat, [insertcols!(DataFrame(c.data, c.column_names), 1, :chain => i)
+		for (i, c) in enumerate(CmdStan.stan_csvs(fit)) if haskey(c.timing, "Total")])
+	loo_of(fit) = psisloo(Matrix((success(fit) ? posterior_df(fit) : finished_chains_df(fit))[:, ["log_lik.$i" for i in 1:64]]))
 	fitwc(name, src; kw...) = stan(StanModel("worldcup_" * name, src), Sample(; kw...); data = wc_data, seed = 1)
 end;
 
-# ╔═╡ 5437896f-85af-416b-9af2-9bbc45ad6865
+# ╔═╡ 84b55690-d9db-4fef-9de1-45b3283bae45
 md"
 ### Comparing discrete and continuous models
 
 The discrete model (notebook 23.02), the continuous normal model with `log_lik` the density at the observed differential (midpoint rule), and the continuous model with `log_lik` integrated over the rounding interval:
 "
 
-# ╔═╡ df2b2034-ff14-4a52-8c57-2deba4a28217
+# ╔═╡ d037723e-1175-4ea9-b087-cdd8547bcc55
 stan_discrete = "
 data {
   int N_teams;
@@ -133,7 +136,7 @@ generated quantities {
 }
 ";
 
-# ╔═╡ d3cd81f1-994c-410e-ac3f-12ee8b5c9790
+# ╔═╡ afce4aac-a9d4-4dd5-a3f4-2d9e8bbaa701
 stan_continuous_midpoint_ll = "
 data {
   int N_teams;
@@ -173,7 +176,7 @@ generated quantities {
 }
 ";
 
-# ╔═╡ 89c740f2-1661-4087-96eb-ff5ecd52da1b
+# ╔═╡ 117d67de-30a8-4694-9f4c-1f1fbabdf293
 stan_continuous = "
 data {
   int N_teams;
@@ -214,12 +217,12 @@ generated quantities {
 }
 ";
 
-# ╔═╡ 9a3aa791-8bb3-4333-ac0c-fdf5faf6e3f3
+# ╔═╡ 96169337-e094-4726-b356-3d3ea9f0c1d6
 md"
 The square-root models: continuous with the density of the signed square root as `log_lik` (no Jacobian), continuous with `log_lik` integrated over the rounding interval on the original scale including the Jacobian (with `integrate_1d`), and discrete with the same integral in the likelihood:
 "
 
-# ╔═╡ b253b1ab-050b-4b7e-bb28-dd8c269dcc55
+# ╔═╡ 2bd9b7f5-9a4a-4108-b931-9711c58102dd
 stan_sqrt_continuous_nojacobian = "
 /* The error in the transformed data block has been fixed */
 data {
@@ -273,7 +276,7 @@ generated quantities {
 }
 ";
 
-# ╔═╡ 7f507d57-09da-4f15-81d1-f84fe067477b
+# ╔═╡ 650ea73a-de12-4f53-85bd-51a4c18042a2
 stan_sqrt_continuous = "
 /* The error in the transformed data block has been fixed */
 functions {
@@ -357,7 +360,7 @@ generated quantities {
 }
 ";
 
-# ╔═╡ aae5560c-2574-48d5-bf75-a703a6efc1c9
+# ╔═╡ 0a1c04e3-5824-438b-beca-f3d0fd3712f7
 stan_sqrt_discrete = "
 /* The error in the transformed data block has been fixed */
 functions {
@@ -468,7 +471,7 @@ generated quantities {
 }
 ";
 
-# ╔═╡ faef670d-c28e-4ac0-87ea-b1b9fed7f647
+# ╔═╡ b270e40e-4935-46fd-84fb-1d3af52ccbde
 begin
 	fit_discr = fitwc("discrete", stan_discrete)
 	fit_cont_midp = fitwc("continuous_midpoint_ll", stan_continuous_midpoint_ll)
@@ -480,41 +483,41 @@ begin
 		data = wc_data, seed = 1, throw_on_error = false)
 	loos = Dict(n => loo_of(f) for (n, f) in ["discr" => fit_discr, "cont_midp" => fit_cont_midp, "cont" => fit_cont,
 		"sqrt_cont_noj" => fit_sqrt_cont_noj, "sqrt_cont" => fit_sqrt_cont, "sqrt_discr" => fit_sqrt_discr])
-	(sqrt_discrete_seconds = round(t_sqrt_discr), sqrt_discrete_cmdstan_success = success(fit_sqrt_discr), max_k = Dict(n => round(maximum(l[3]); digits = 2) for (n, l) in loos))
+	(sqrt_discrete_seconds = round(t_sqrt_discr), sqrt_discrete_cmdstan_success = success(fit_sqrt_discr), sqrt_discrete_finished_chains = unique(finished_chains_df(fit_sqrt_discr).chain), max_k = Dict(n => round(maximum(l[3]); digits = 2) for (n, l) in loos))
 end
 
-# ╔═╡ 2238d0a5-26d5-41d9-99d7-5a68c489fe17
+# ╔═╡ b4600590-9336-460a-9c4c-17639337f2d9
 md" Without the Jacobian and the integration over the rounding interval the comparison favors the square-root model:"
 
-# ╔═╡ 56e49c25-fb2a-43f3-a501-1f413d405a7a
+# ╔═╡ d451e870-1bfe-4c60-8ffd-06fea31a7a29
 loo_compare(["Continuous, normal, sqrt diff, midpoint log_lik, no Jacobian" => loos["sqrt_cont_noj"][2],
 	"Continuous, normal, diff, midpoint log_lik" => loos["cont_midp"][2]])
 
-# ╔═╡ 541b9ca1-8fa8-415c-b00f-d9526cfc888d
+# ╔═╡ 6fa08974-b55f-4d4f-9e6f-6cf776f1f24b
 md" The book: ``-31.9`` (se 4.7) for the model on the original scale. With proper `log_lik` computations:"
 
-# ╔═╡ 53c5d850-6bc2-4b85-aa95-b45e57635520
+# ╔═╡ cb4e87d3-0c32-4f88-bfcb-9e9e94af93d7
 loo_compare(["Continuous, normal, diff, proper log_lik" => loos["cont"][2],
 	"Discrete, latent normal, diff, proper log_lik" => loos["discr"][2],
 	"Continuous, normal, sqrt diff, proper log_lik, Jacobian" => loos["sqrt_cont"][2],
 	"Discrete, latent normal, sqrt diff, proper log_lik, Jacobian" => loos["sqrt_discr"][2]])
 
-# ╔═╡ ca756d53-f40a-4374-9a0b-27238f46387f
+# ╔═╡ 18d40c46-65a1-4e25-8476-c477e3931409
 md"
 The book: ``-0.5`` (0.5), ``-7.6`` (5.2) and ``-8.4`` (5.2). Taking the square root makes the predictions worse, and the continuous and discrete models do not differ. The midpoint and integrated `log_lik` of the continuous model on the original scale are nearly the same:
 "
 
-# ╔═╡ d99918af-edb7-4eeb-8189-ac92068c50b7
+# ╔═╡ 97551bca-c890-45ef-92df-fb3aea2122dc
 loo_compare(["Discrete model" => loos["discr"][2], "Continuous + midpoint log_lik" => loos["cont_midp"][2], "Continuous model" => loos["cont"][2]])
 
-# ╔═╡ 93f94942-7863-4c54-8041-da5b917e90bd
+# ╔═╡ baab7d02-4a9e-4615-aebc-a0e46fb694cd
 md"
 #### LOO-PIT of the discrete model and the continuous square-root model
 
 Randomized PIT values for discrete predictions, ``\Pr(y^{\text{rep}} < y) + U \Pr(y^{\text{rep}} = y)`` with LOO weights, as ECDF differences with a 95% simultaneous band. The square-root model's continuous replications are rounded to integers on the original scale.
 "
 
-# ╔═╡ 9ed40258-b15c-44cf-88ed-c2e99cec47ed
+# ╔═╡ 29c13b7c-49ba-4c69-b320-992e18d03c69
 let rng = Xoshiro(2)
 	function loo_pit_discrete(yrep, y, ll)
 		w = psis_weights(ll)[1]
@@ -533,14 +536,14 @@ let rng = Xoshiro(2)
 	f
 end
 
-# ╔═╡ 59e1d3c6-2cd7-49d3-8566-7f54bb9a79b2
+# ╔═╡ e8e75e3d-19dd-42d7-b5ae-a6554dc9c77a
 md"
 ### Predictive performance of discrete models
 
 The exponentiated mean pointwise elpd is the geometric mean probability of predicting a left-out score differential exactly. Four discrete models: pooled (no teams, no prior score), hierarchical without prior score, prior score only, and hierarchical with prior score.
 "
 
-# ╔═╡ b7ded9d6-52ff-48c4-b19a-e60dd8844521
+# ╔═╡ 84a5b4e1-5126-4892-a6f4-390cb42d88bd
 stan_discrete_pooled = "
 data {
   int N_teams;
@@ -578,7 +581,7 @@ generated quantities {
 }
 ";
 
-# ╔═╡ 235df21d-f284-4f99-801a-1b7e00119f63
+# ╔═╡ aef94a33-a0c6-479e-96d3-85f48c8cf788
 stan_discrete_nopower = "
 data {
   int N_teams;
@@ -622,7 +625,7 @@ generated quantities {
 }
 ";
 
-# ╔═╡ c8db0eeb-4055-4204-b0fe-3fde6b7bb01b
+# ╔═╡ c0011991-aa21-46f4-8856-2231ef7b86ef
 stan_discrete_poweronly = "
 data {
   int N_teams;
@@ -665,7 +668,7 @@ generated quantities {
 }
 ";
 
-# ╔═╡ 2cbe3fa3-1dac-4e2a-a7f8-70c43fbdb9c6
+# ╔═╡ 20b1d070-1ba6-439b-bc6f-949f96d661a0
 begin
 	loos_d = ["Hier. w power score" => loos["discr"][2],
 		"Power score only" => loo_of(fitwc("discrete_poweronly", stan_discrete_poweronly))[2],
@@ -675,7 +678,7 @@ begin
 	 comparison = loo_compare(loos_d))
 end
 
-# ╔═╡ 77ecc30d-79ee-45b0-ae1b-49a9cc35b858
+# ╔═╡ eda88993-5d14-4510-bbca-e47c6bd83a39
 md"
 The book: 0.125 for the pooled model, 0.135 hierarchical without prior score, 0.14 with the prior score only, and 0.143 combining both. Some improvement, but much randomness remains in the exact score differential.
 
@@ -684,7 +687,7 @@ The book: 0.125 for the pooled model, 0.135 hierarchical without prior score, 0.
 Models for the two scores with attack and defense abilities (bivariate Poisson, with a parameter ``\lambda_3`` for the dependence between the scores, `log_lik` for the score differential) and for the score differential directly (Poisson difference, Skellam):
 "
 
-# ╔═╡ bba7c2d8-0fe6-40f6-9090-ec09df4306ed
+# ╔═╡ 37f47c25-f884-4b43-a7c8-1aece9780e74
 stan_bivariate_poisson = "
 functions {
  real bivariate_poisson_log_lpmf_(int score1, int score2,
@@ -785,7 +788,7 @@ generated quantities {
 }
 ";
 
-# ╔═╡ 354297eb-d806-403a-841e-d99f5b04f423
+# ╔═╡ 29de1139-3e9a-4701-bd6d-93b7bb79a554
 stan_poisson_difference = "
 data {
   int N_teams;
@@ -837,7 +840,7 @@ generated quantities {
 }
 ";
 
-# ╔═╡ 13765fcd-dac4-42ae-aaac-4b1e2d1f8ad1
+# ╔═╡ fd9aa210-a4af-4195-a9c0-6047c8f88740
 begin
 	fit_bipois = fitwc("bivariate_poisson", stan_bivariate_poisson; delta = 0.95)
 	fit_poisdif = fitwc("poisson_difference", stan_poisson_difference)
@@ -846,46 +849,46 @@ begin
 	 comparison = loo_compare(["Discrete" => loos["discr"][2], "Bivariate Poisson" => loo_of(fit_bipois)[2], "Poisson difference" => loo_of(fit_poisdif)[2]]))
 end
 
-# ╔═╡ 10d9ca3e-c126-48bb-915d-e0a67e896bfb
+# ╔═╡ 68aa5950-9a98-49f0-b5c6-e3d916d661cd
 md"
 As in the book, no clear difference in predictive performance compared to the discretized normal model (here the Poisson difference model is about 2 better, with se 1.6); the dependence ``\lambda_3 \approx 0.1`` between the scores is small.
 "
 
 # ╔═╡ Cell order:
-# ╠═ee63c5bf-d2db-4862-a948-ecc1b139d45f
-# ╠═46498a81-a175-4fec-9066-81a78a308118
-# ╠═d7cc8133-a7ec-4c15-b56d-e7b733ec8a13
-# ╟─912fb857-88f6-4286-9aba-b4e7a025fa7f
-# ╟─1764a7c6-518b-4edb-90c8-9aeb18530c0a
-# ╠═c9e499cf-b4de-4cfe-9603-c5d3519ded47
-# ╟─dac393cc-e86f-4478-bfb8-5647bca6517d
-# ╠═b9ecd275-1e64-45a8-b41a-a9d0a58c4d05
-# ╠═36935cf7-08ca-4db2-90a6-fe31eda3983f
-# ╠═0e28829a-8232-44ae-a5e1-670a8bf66dd5
-# ╟─5437896f-85af-416b-9af2-9bbc45ad6865
-# ╠═df2b2034-ff14-4a52-8c57-2deba4a28217
-# ╠═d3cd81f1-994c-410e-ac3f-12ee8b5c9790
-# ╠═89c740f2-1661-4087-96eb-ff5ecd52da1b
-# ╟─9a3aa791-8bb3-4333-ac0c-fdf5faf6e3f3
-# ╠═b253b1ab-050b-4b7e-bb28-dd8c269dcc55
-# ╠═7f507d57-09da-4f15-81d1-f84fe067477b
-# ╠═aae5560c-2574-48d5-bf75-a703a6efc1c9
-# ╠═faef670d-c28e-4ac0-87ea-b1b9fed7f647
-# ╟─2238d0a5-26d5-41d9-99d7-5a68c489fe17
-# ╠═56e49c25-fb2a-43f3-a501-1f413d405a7a
-# ╟─541b9ca1-8fa8-415c-b00f-d9526cfc888d
-# ╠═53c5d850-6bc2-4b85-aa95-b45e57635520
-# ╟─ca756d53-f40a-4374-9a0b-27238f46387f
-# ╠═d99918af-edb7-4eeb-8189-ac92068c50b7
-# ╟─93f94942-7863-4c54-8041-da5b917e90bd
-# ╠═9ed40258-b15c-44cf-88ed-c2e99cec47ed
-# ╟─59e1d3c6-2cd7-49d3-8566-7f54bb9a79b2
-# ╠═b7ded9d6-52ff-48c4-b19a-e60dd8844521
-# ╠═235df21d-f284-4f99-801a-1b7e00119f63
-# ╠═c8db0eeb-4055-4204-b0fe-3fde6b7bb01b
-# ╠═2cbe3fa3-1dac-4e2a-a7f8-70c43fbdb9c6
-# ╟─77ecc30d-79ee-45b0-ae1b-49a9cc35b858
-# ╠═bba7c2d8-0fe6-40f6-9090-ec09df4306ed
-# ╠═354297eb-d806-403a-841e-d99f5b04f423
-# ╠═13765fcd-dac4-42ae-aaac-4b1e2d1f8ad1
-# ╟─10d9ca3e-c126-48bb-915d-e0a67e896bfb
+# ╠═a74f51c1-1980-42bf-bb8b-489d4fd359ec
+# ╠═c6d650bf-1665-4912-acb9-ff778414cf65
+# ╠═c6b20ba1-5d67-4bef-8734-d0d3225f5fb0
+# ╟─6d34c06a-c283-4646-b1c7-fefdfb50560b
+# ╟─d55680b9-068e-4fb6-bf92-bf011f6549c1
+# ╠═8e9307cb-79f0-4676-8fdf-4ca5a9db1be9
+# ╟─641d46c8-20a4-437e-a1d9-55390ddd664d
+# ╠═beb62193-3b30-4db3-8f78-bbd310941af5
+# ╠═4b910659-971e-4c43-8c7f-c41c44ff02f8
+# ╠═3bfcdfa9-c954-4555-aea1-a2740216f93e
+# ╟─84b55690-d9db-4fef-9de1-45b3283bae45
+# ╠═d037723e-1175-4ea9-b087-cdd8547bcc55
+# ╠═afce4aac-a9d4-4dd5-a3f4-2d9e8bbaa701
+# ╠═117d67de-30a8-4694-9f4c-1f1fbabdf293
+# ╟─96169337-e094-4726-b356-3d3ea9f0c1d6
+# ╠═2bd9b7f5-9a4a-4108-b931-9711c58102dd
+# ╠═650ea73a-de12-4f53-85bd-51a4c18042a2
+# ╠═0a1c04e3-5824-438b-beca-f3d0fd3712f7
+# ╠═b270e40e-4935-46fd-84fb-1d3af52ccbde
+# ╟─b4600590-9336-460a-9c4c-17639337f2d9
+# ╠═d451e870-1bfe-4c60-8ffd-06fea31a7a29
+# ╟─6fa08974-b55f-4d4f-9e6f-6cf776f1f24b
+# ╠═cb4e87d3-0c32-4f88-bfcb-9e9e94af93d7
+# ╟─18d40c46-65a1-4e25-8476-c477e3931409
+# ╠═97551bca-c890-45ef-92df-fb3aea2122dc
+# ╟─baab7d02-4a9e-4615-aebc-a0e46fb694cd
+# ╠═29c13b7c-49ba-4c69-b320-992e18d03c69
+# ╟─e8e75e3d-19dd-42d7-b5ae-a6554dc9c77a
+# ╠═84a5b4e1-5126-4892-a6f4-390cb42d88bd
+# ╠═aef94a33-a0c6-479e-96d3-85f48c8cf788
+# ╠═c0011991-aa21-46f4-8856-2231ef7b86ef
+# ╠═20b1d070-1ba6-439b-bc6f-949f96d661a0
+# ╟─eda88993-5d14-4510-bbca-e47c6bd83a39
+# ╠═37f47c25-f884-4b43-a7c8-1aece9780e74
+# ╠═29de1139-3e9a-4701-bd6d-93b7bb79a554
+# ╠═fd9aa210-a4af-4195-a9c0-6047c8f88740
+# ╟─68aa5950-9a98-49f0-b5c6-e3d916d661cd

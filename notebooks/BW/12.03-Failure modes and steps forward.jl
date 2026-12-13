@@ -4,13 +4,13 @@
 using Markdown
 using InteractiveUtils
 
-# ╔═╡ b99f1a75-aa46-4201-b0c6-55d7295a6e6c
+# ╔═╡ c23fcd80-6a6e-4a33-860f-0f69ad705d93
 using Pkg
 
-# ╔═╡ 5fee86f6-f127-4857-9967-bb3907087959
+# ╔═╡ 780201eb-e8ee-403f-b373-a71a6edfb026
 Pkg.activate(expanduser("~/.julia/dev/BayesianWorkflowCmdStanPluto"))
 
-# ╔═╡ 86c85030-d965-4e28-a162-627728a1cc5d
+# ╔═╡ 9390bbbc-3ce5-48b7-9c9e-662d780c284a
 begin
 	# Graphics related packages
 	using CairoMakie
@@ -19,21 +19,21 @@ begin
 	using BayesianWorkflowCmdStanPlutoSupport
 end
 
-# ╔═╡ d8f43d54-fec3-4552-8a8c-7aa92abf6d89
+# ╔═╡ 25f025f5-dfa6-4d62-b874-5733a7f3c997
 md" ## Chapter 12.3 - Diagnosing and fixing problems with fitting: failure modes and steps forward."
 
-# ╔═╡ df4a032f-fcf8-4558-9e3c-237943c64365
+# ╔═╡ 9f288119-1009-4b67-b7d1-264b2ea72ad1
 md" ##### Set page layout for notebook."
 
-# ╔═╡ 44530abd-ee8a-449b-883c-4005b15959e3
+# ╔═╡ 27aac758-305d-4065-a8e4-96127aefa1bf
 notebook_layout()
 
-# ╔═╡ 3cf37bbc-0659-424b-bf5b-5772a33fcef8
+# ╔═╡ b506417c-2a88-45a4-a1d9-388b82943d84
 md"""
 Section 12.3 of the book: simple examples of common computational failures, how the diagnostics reveal them, and how to fix them. The data are simulated here, as the book does not give them; the pedantic warnings come from `stanc_warnings` (stanc's `--warn-pedantic`).
 """
 
-# ╔═╡ f9f0392f-2229-4d50-8967-9b7a4388c459
+# ╔═╡ 4387bec5-910f-4ac8-9f0d-977f0fd9f6bf
 # Convergence summary of a fit for some variables: R-hat, bulk and tail ESS, and the
 # numbers of divergent transitions and of transitions that hit the maximum tree depth.
 function diagnostics(fit, vars)
@@ -46,17 +46,17 @@ function diagnostics(fit, vars)
 	end)
 end;
 
-# ╔═╡ 0f44dcc3-3c14-477d-a2f8-98a9765c916c
+# ╔═╡ 3f6934d8-18fc-41be-b4c1-16cafb0e2215
 md" ### Improper posterior: logistic regression with separation."
 
-# ╔═╡ 3cf6adfc-eb18-4079-af6f-6d7ef8aabf47
+# ╔═╡ 7f492dcb-666a-4753-86e7-e933766327ad
 begin
 	x_sep = collect(range(-1, 1; length = 10))
 	y_sep = Int.(x_sep .> 0)
 	sep_data = (N = 10, M = 1, y = y_sep, x = reshape(x_sep, :, 1))
 end;
 
-# ╔═╡ a43833a1-115b-4652-8c01-d4ec9a8e1e05
+# ╔═╡ 7e0576ba-b79a-4bd3-9a45-b047d14293f4
 stan_logit_noprior = "
 data {
   int<lower=0> N;
@@ -73,18 +73,24 @@ model {
 }
 ";
 
-# ╔═╡ 418dba02-8b47-42a3-8ac6-f2e1c9b4fe0d
+# ╔═╡ e32cf5b1-240d-4528-ae61-be1e8ecc8838
 begin
 	# with an improper posterior a chain can fail (it does on Linux), so keep the result anyway
 	fit_noprior = stan(StanModel("logit_noprior", stan_logit_noprior), Sample(); data = sep_data, seed = 1,
 		throw_on_error = false)
-	(cmdstan_success = success(fit_noprior), diagnostics = diagnostics(fit_noprior, ["alpha", "beta.1"]))
+	# draws of the chains that finished (a chain that stops early has no "Elapsed" timing in its CSV)
+	finished_chains_df(fit) = reduce(vcat, [insertcols!(DataFrame(c.data, c.column_names), 1, :chain => i)
+		for (i, c) in enumerate(CmdStan.stan_csvs(fit)) if haskey(c.timing, "Total")])
+	post_noprior = finished_chains_df(fit_noprior)
+	(cmdstan_success = success(fit_noprior), finished_chains = unique(post_noprior.chain),
+		diagnostics = success(fit_noprior) ? diagnostics(fit_noprior, ["alpha", "beta.1"]) :
+			combine(groupby(post_noprior, :chain), :alpha => mean => :alpha, "beta.1" => mean => :beta))
 end
 
-# ╔═╡ 729ec38f-122e-43d2-a664-f1069c9e906c
+# ╔═╡ 65e5fd77-c831-4a8c-aaf7-9a21aecbe409
 stanc_warnings(stan_logit_noprior) |> Base.Text
 
-# ╔═╡ 0e7a3a15-6820-4be8-a88e-74d5e54cf4cc
+# ╔═╡ b276ecfd-e92f-46d3-8b14-e4e6b814f87b
 stan_logit_prior = "
 data {
   int<lower=0> N;
@@ -103,32 +109,31 @@ model {
 }
 ";
 
-# ╔═╡ d00b1550-c5b8-4ec9-9432-2f56cb597d9b
+# ╔═╡ d25e574b-3d86-4bdf-aed6-d82124c8c79d
 begin
 	m_logit_prior = StanModel("logit_prior", stan_logit_prior)
 	fit_prior = stan(m_logit_prior, Sample(); data = sep_data, seed = 1)
 	diagnostics(fit_prior, ["alpha", "beta.1"])
 end
 
-# ╔═╡ 98203f76-39a8-47a0-91c6-588108eab777
+# ╔═╡ 6d43e5e6-1cf4-4a79-b444-0cee5fdb625f
 md" #### Figure 12.4: the data, and the draws of the improper and of the proper posterior."
 
-# ╔═╡ 2775870f-3bb2-4fa5-81cf-f484831889ef
+# ╔═╡ 0549fbda-e83f-4b81-8391-2d3ad5c01309
 let
 	f = Figure(; size = (1100, 360))
 	ax = Axis(f[1, 1]; xlabel = "x", ylabel = "y"); scatter!(ax, x_sep, y_sep; color = :black)
-	for (j, (label, fit)) in enumerate([("no prior (improper)", fit_noprior), ("normal(0, 10) priors", fit_prior)])
-		p = DataFrame(fit)
+	for (j, (label, p)) in enumerate([("no prior (improper)", post_noprior), ("normal(0, 10) priors", DataFrame(fit_prior))])
 		ax = Axis(f[1, j + 1]; title = label, xlabel = "alpha", ylabel = "beta")
 		scatter!(ax, p.alpha, p[:, "beta.1"]; color = p.chain, colormap = :tab10, colorrange = (1, 10), markersize = 3)
 	end
 	f
 end
 
-# ╔═╡ 730619e7-6f19-402b-b464-628ce2a38615
+# ╔═╡ 59a304ce-6f61-4d86-8343-aff5e994ef94
 md" ### An unused parameter."
 
-# ╔═╡ 59b899c6-b431-4d02-9c0e-dab53610167d
+# ╔═╡ 588edf2c-f244-4eb4-ae34-ea5ba3870614
 stan_logit_gamma = "
 data {
   int<lower=0> N;
@@ -148,19 +153,19 @@ model {
 }
 ";
 
-# ╔═╡ fa6cc26b-ecac-4859-a2d6-33ba8d6a5e4d
+# ╔═╡ b8b50b1f-e3f8-4072-89e1-bf6060b4f8ce
 begin
 	fit_gamma = stan(StanModel("logit_gamma", stan_logit_gamma), Sample(); data = sep_data, seed = 1)
 	diagnostics(fit_gamma, ["alpha", "beta.1", "gamma"])
 end
 
-# ╔═╡ 26fa7da4-081a-4385-9a2d-365832ce7768
+# ╔═╡ bb0e2e39-2465-4848-b33b-91f787c4e4fb
 stanc_warnings(stan_logit_gamma) |> Base.Text
 
-# ╔═╡ d62becc3-5ea8-4a3d-b219-62b0b45ab6c6
+# ╔═╡ 16915496-d3e4-4d30-b0a6-694b91464c3d
 md" #### Figure 12.5: traceplots of the unused parameter drifting to infinity."
 
-# ╔═╡ 01a7335f-1189-4841-bbaf-3408149555b1
+# ╔═╡ 88634ce5-b7dc-40eb-a3f1-21f5ba1768d2
 let
 	x = draws_matrix(fit_gamma, "gamma")
 	f = Figure(; size = (900, 300))
@@ -170,10 +175,10 @@ let
 	f
 end
 
-# ╔═╡ 00c43e1f-70fb-4041-a053-4303eebe6ee8
+# ╔═╡ 5bb67932-5e08-4644-b90f-29dab52b4d70
 md" ### Competing parameters: a constant column in the predictor matrix."
 
-# ╔═╡ ed2af1d3-064b-4919-9ec9-ea4e551335d2
+# ╔═╡ a16a2e29-719a-4f79-b2c0-7653ad14a3e5
 begin
 	rng_sep = Xoshiro(123)
 	x_c = randn(rng_sep, 100)
@@ -184,13 +189,13 @@ begin
 	 cor_alpha_beta1 = cor(posterior_df(fit_two).alpha, posterior_df(fit_two)[:, "beta.1"]))
 end
 
-# ╔═╡ e3c0695f-f5e9-4fff-9e05-4ea313636d2f
+# ╔═╡ 023a35b6-c435-4a28-9312-c98ebf958bfe
 diagnostics(fit_two, ["alpha", "beta.1", "beta.2"])
 
-# ╔═╡ 86e4cd55-30f7-4985-972e-848230a3e555
+# ╔═╡ 36ec4cb1-40f4-425a-985d-b7e5954d7ce5
 md" #### Figure 12.6: alpha and beta[1] trade off against each other."
 
-# ╔═╡ f2ea3e92-377c-4e0c-8cf8-2c2c844dd78c
+# ╔═╡ d946a49b-d2d2-49a1-8870-b9552537d028
 let
 	p = posterior_df(fit_two)
 	f = Figure(; size = (900, 350))
@@ -199,13 +204,13 @@ let
 	f
 end
 
-# ╔═╡ 23376476-9455-4403-9a09-1936552b3bff
+# ╔═╡ 68074dae-f302-4688-93f4-730e5d92fbc8
 md" ### High posterior correlation: the Kilpisjärvi regression with uncentered year."
 
-# ╔═╡ c4438b02-3cad-4b89-a8d0-43ece3d81f56
+# ╔═╡ e0940ab4-64ba-40a8-98e8-8e7520e6ff61
 kilpis = CSV.read(bw_datadir("kilpisjarvi", "kilpisjarvi-summer-temp.csv"), DataFrame; delim = ';');
 
-# ╔═╡ d86b65f9-9d90-4cd6-82a9-ecd04747b78a
+# ╔═╡ c60e2a5e-19d8-4d92-9bb2-119112cb817b
 stan_linear_glm = "
 data {
   int<lower=0> N;
@@ -226,7 +231,7 @@ model {
 }
 ";
 
-# ╔═╡ 46909ce7-9a15-4790-aa20-468e99cd4db0
+# ╔═╡ 115f13cb-f0c3-4c15-96b2-dc54ca3bac51
 begin
 	m_lin = StanModel("linear_glm", stan_linear_glm)
 	yr = Float64.(kilpis.year)
@@ -237,15 +242,15 @@ begin
 		insertcols!(diagnostics(fit_cen, ["alpha", "beta.1"]), 1, :x => "centered year"))
 end
 
-# ╔═╡ dfe9ac2c-d0f1-4a67-838a-392ff4dc996d
+# ╔═╡ fe6d19e0-bbc5-455f-a87b-473ad62f7a93
 (seconds_uncentered = t_unc, seconds_centered = t_cen,
  cor_uncentered = cor(posterior_df(fit_unc).alpha, posterior_df(fit_unc)[:, "beta.1"]),
  cor_centered = cor(posterior_df(fit_cen).alpha, posterior_df(fit_cen)[:, "beta.1"]))
 
-# ╔═╡ 57749c94-690d-4497-ae40-e9684f80088a
+# ╔═╡ c42855c7-f5c8-4685-8d89-4981f829e4bf
 md" #### Figure 12.7: the correlation of intercept and slope with the year uncentered."
 
-# ╔═╡ e71e2228-fb93-4f8e-a810-5c994fc2aead
+# ╔═╡ 903c3e38-5091-4b3f-b4df-8bfd64c2d121
 let
 	p = posterior_df(fit_unc)
 	f = Figure(; size = (500, 400))
@@ -253,10 +258,10 @@ let
 	f
 end
 
-# ╔═╡ 19027ed1-52df-46da-81f9-c0e2cb67d15f
+# ╔═╡ cb54e5a2-1f30-4472-9381-1b51c72a3d0e
 md" ### Multimodal posterior: a ``t_4`` model for a mixture of two normals."
 
-# ╔═╡ f0e9a7e3-fee8-4d39-a8d3-73a4e0e9df8b
+# ╔═╡ bbfc735c-599e-477a-9437-a0681b257a51
 stan_t4 = "
 data {
   int<lower=0> N;
@@ -271,7 +276,7 @@ model {
 }
 ";
 
-# ╔═╡ 372c5d80-f51d-451d-b6ae-7c542db960ec
+# ╔═╡ d9edf7e8-dace-42c7-8854-6f3296194c76
 begin
 	m_t4 = StanModel("t4", stan_t4)
 	rng_mm = Xoshiro(124)
@@ -282,15 +287,15 @@ begin
 	vcat(insertcols!(diagnostics(fit_t5, ["mu"]), 1, :modes => "±5"), insertcols!(diagnostics(fit_t3, ["mu"]), 1, :modes => "±3"))
 end
 
-# ╔═╡ f4b980cf-0244-4e6b-b352-2ef3ad400237
+# ╔═╡ e17aad20-8b7e-4e47-b215-88694f447bd8
 md"
 The scale of the ``t_4`` model is fixed at 1 here (the book's summary lists only ``\mu``); with a free scale the posterior puts ``\mu`` between the clusters with a large scale instead. The book reports for ``\pm 5``: ``\hat{R}`` 1.7, bulk-ESS 6, tail-ESS 163. Each chain lands in one mode; with 4 chains and equal chances, all four land in the same mode with probability ``2 \cdot 0.5^4 = 12.5\%``, and the multimodality would be missed.
 "
 
-# ╔═╡ 80d5f40e-8957-46d8-926b-b5b8341f5057
+# ╔═╡ 0dbc13b8-6737-483e-a71b-0227d8272cce
 md" #### Figures 12.8 and 12.9: histograms, traceplots and rank ECDF differences."
 
-# ╔═╡ d98b58c3-f07c-474a-b302-b9b2e58cd142
+# ╔═╡ 529892e5-80dd-4289-aba1-e17364656935
 function rank_ecdf_difference!(ax, x; prob = 0.95)
 	n, m = size(x)
 	r = reshape(tiedrank(vec(x)), n, m) ./ (n * m)
@@ -304,7 +309,7 @@ function rank_ecdf_difference!(ax, x; prob = 0.95)
 	ax
 end;
 
-# ╔═╡ 3872e3d8-67ad-4cf9-8536-cc18c94ec26e
+# ╔═╡ 61a47154-f7e4-4f3a-ae85-d714e44ed3b0
 let
 	f = Figure(; size = (1100, 650))
 	for (i, (label, fit)) in enumerate([("modes at ±5", fit_t5), ("modes at ±3", fit_t3)])
@@ -317,15 +322,15 @@ let
 	f
 end
 
-# ╔═╡ 5f32db06-53bb-42c2-8eb1-928c9ef0af03
+# ╔═╡ 8e52e7c9-bdbb-4409-a624-2863496481b0
 md"
 The band is the 95% simultaneous band for the ECDF of independent uniform draws (`pit_ecdf_band`), a slight simplification of the band of Säilynoja, Bürkner and Vehtari (2022) for ranks across chains.
 "
 
-# ╔═╡ 437d14f2-54ef-46e5-9b6f-d755c2cf8a93
+# ╔═╡ 8b367e78-5c5b-4373-92d3-55f1863a4001
 md" ### Difficulties from distant initial values: Poisson regression with large predictor values."
 
-# ╔═╡ 7ade95d8-1048-4c06-a5d2-4f22cf038e45
+# ╔═╡ 587b6062-2698-426b-8b07-d30a6e39aa59
 stan_poisson_glm = "
 data {
   int<lower=0> N;
@@ -343,7 +348,7 @@ model {
 }
 ";
 
-# ╔═╡ 1365b7aa-b844-42b7-acd9-c5a63f51b6d6
+# ╔═╡ c2b9f020-85bf-4f5f-a4e2-7184ccd0df9b
 begin
 	m_pois = StanModel("poisson_glm", stan_poisson_glm)
 	rng_p = Xoshiro(125)
@@ -358,28 +363,28 @@ begin
 		insertcols!(diagnostics(fit_p_scaled, ["alpha", "beta.1"]), 1, :run => "x / 1000"))
 end
 
-# ╔═╡ 6af2050b-6dc7-49b7-bf27-5ac5e01a5d79
+# ╔═╡ ab107ffa-fc99-4c19-ad53-d48b9230639f
 md"
 With ``x`` up to 2000, an initial ``\beta`` above about 0.35 or below about -0.7 makes ``\exp(\alpha + \beta x)`` overflow, and Stan rejects the initial value; chains that start where the density is finite but tiny can still stall. The book shows two of four chains stuck at their initial values. Whether that happens depends on the draws of the initial values; in this run it does, with ``\hat{R}`` around 2. Drawing initial values from (-0.001, 0.001) or scaling ``x`` fixes it in any case. The per-chain means of ``\beta`` in the default run:
 "
 
-# ╔═╡ 94c069ce-f614-4e2a-9e98-5a919d7de2d4
+# ╔═╡ 4320c804-07fa-4fe0-abe3-8fcfbe3fc545
 vec(mean(draws_matrix(fit_p_default, "beta.1"); dims = 1))
 
-# ╔═╡ bdf327ee-831f-487c-b3d9-066f84469d81
+# ╔═╡ b072e5f1-11b1-41bb-bd80-f2dc672d63ed
 md" #### Figure 12.10: the data."
 
-# ╔═╡ d72df42e-e9aa-4d3a-9751-f97bc7f7b851
+# ╔═╡ 2eb72200-a282-48f2-920b-55339201e1f9
 let
 	f = Figure(; size = (600, 330))
 	scatter!(Axis(f[1, 1]; xlabel = "x", ylabel = "y"), x_p, y_p; color = :black, markersize = 6)
 	f
 end
 
-# ╔═╡ 1cfa6599-3de2-4d52-9465-3411fde9f76a
+# ╔═╡ a5a68acd-d708-4383-93df-e1edee21fe95
 md" ### Varying curvature: Cauchy priors and separation."
 
-# ╔═╡ fe0f1f0a-4558-4a4b-be7d-d2c5d166b8d9
+# ╔═╡ 763298cd-db82-4e6a-b9a7-4ce9ced54b44
 stan_logit_cauchy = "
 data {
   int<lower=0> N;
@@ -398,16 +403,16 @@ model {
 }
 ";
 
-# ╔═╡ 97617855-8b3a-4512-bced-9e60cb482630
+# ╔═╡ d4ddc6a8-77ea-4a90-abe1-e728f93c99da
 begin
 	fit_cauchy = stan(StanModel("logit_cauchy", stan_logit_cauchy), Sample(); data = sep_data, seed = 7)
 	diagnostics(fit_cauchy, ["alpha", "beta.1"])
 end
 
-# ╔═╡ 5518ab07-a92a-488b-a2ee-9ea06e5b1d8a
+# ╔═╡ 97341039-8fbc-4b9a-93ce-422a36062577
 md" #### Figure 12.11: draws of the thick-tailed posterior and their rank ECDF differences."
 
-# ╔═╡ 83c5448f-cf80-4312-ace2-869e4ae6161b
+# ╔═╡ e5dcc381-065f-4d30-be93-06dcb48d4adc
 let
 	p = DataFrame(fit_cauchy)
 	f = Figure(; size = (1000, 380))
@@ -416,22 +421,22 @@ let
 	f
 end
 
-# ╔═╡ 17533c9b-39c4-49ca-87cd-f8e1ba7f0e66
+# ╔═╡ 795371bb-06ca-4830-80d8-1ac369246198
 md" ### The funnel: a hierarchical model for the Kilpisjärvi monthly temperatures."
 
-# ╔═╡ 7da865ae-94da-46f1-85b5-3e7a577effde
+# ╔═╡ ba3f3122-c1bc-45d0-841f-112bd453035e
 md"
 Each year is a group with three observations (June, July, August). The book uses 71 years; our data have the 62 years 1952-2013.
 "
 
-# ╔═╡ 62d2206d-5107-4559-923e-1fd391530b9e
+# ╔═╡ d13c1085-feba-4c0b-8ec0-241cbdfc9aca
 begin
 	months = ["temp.june", "temp.july", "temp.august"]
 	K = nrow(kilpis)
 	funnel_data = (N = 3K, K = K, x = repeat(1:K; inner = 3), y = vec(permutedims(Matrix(kilpis[:, months]))))
 end;
 
-# ╔═╡ c6bbf1d9-09e8-412e-91a7-310c8ed7c542
+# ╔═╡ 835a6c28-84d4-41a8-981f-be6abed6f182
 stan_hier_centered = "
 data {
   int<lower=0> N;
@@ -454,7 +459,7 @@ model {
 }
 ";
 
-# ╔═╡ c5f1e949-8ab2-4a67-9a58-b8f639d51ba6
+# ╔═╡ aaaca0ce-7a28-4477-949d-5fc240ce899e
 stan_hier_noncentered = "
 data {
   int<lower=0> N;
@@ -480,7 +485,7 @@ model {
 }
 ";
 
-# ╔═╡ 97e2bd04-b997-4f73-aae2-f759926dfd6b
+# ╔═╡ 79c83138-3239-4568-84dd-db25b08b1446
 begin
 	m_hc = StanModel("hier_centered", stan_hier_centered)
 	fit_fc = stan(m_hc, Sample(); data = funnel_data, seed = 8)
@@ -491,15 +496,15 @@ begin
 		insertcols!(diagnostics(fit_fn, ["sigma0"]), 1, :run => "noncentered"))
 end
 
-# ╔═╡ 158b2623-ba75-4687-bbdb-17e07ec346de
+# ╔═╡ 3dada867-fcbc-417e-a825-0f17e888328c
 md"
 The book reports ``\hat{R}`` 1.17, 1.13 and 1.00, bulk-ESS 19, 28 and 1382 for the three runs, and 10% divergent transitions for the first. How badly the centered runs fail varies from run to run (and our data have fewer years); here the bulk-ESS of the centered runs is still an order of magnitude below that of the noncentered one, and the scatterplots show the chains not reaching the neck of the funnel.
 "
 
-# ╔═╡ 32512371-b363-4e87-b9cb-6d0699f27ae2
+# ╔═╡ adf3e069-9963-49e2-862a-6128341a99b3
 md" #### Figure 12.12: draws of ``\mu_1`` and ``\log \sigma_0``, divergent transitions in red."
 
-# ╔═╡ a8d56780-d177-4f9f-aca3-7e5cffc249e3
+# ╔═╡ 435391b9-1ad4-4e03-a407-ecef5e7e85e6
 let
 	f = Figure(; size = (1100, 380))
 	for (j, (label, fit)) in enumerate([("Centered", fit_fc), ("Centered, higher adapt_delta", fit_fd), ("Noncentered", fit_fn)])
@@ -513,10 +518,10 @@ let
 	f
 end
 
-# ╔═╡ ccf0d34d-c3a8-4ffd-8b19-9e5c371f9720
+# ╔═╡ 4aba6c2d-43de-41fa-b68b-ef7b89a13e90
 md" ### A scale parameter that is not constrained to be positive."
 
-# ╔═╡ b521fbad-432d-486d-8cd6-b56bbe4924d3
+# ╔═╡ 3cf99ac0-fe87-4ab3-9e97-e260aaa10269
 stan_sigma_unconstrained = "
 data {
   int<lower=0> N;
@@ -536,7 +541,7 @@ model {
 }
 ";
 
-# ╔═╡ 04fb348e-6efb-4adf-bfdf-9575b3dbba32
+# ╔═╡ eed48616-c37e-4cd1-9379-1d25a4750c1b
 begin
 	rng_s = Xoshiro(126)
 	sig_data = (N = 8, y = 0.1 .* randn(rng_s, 8), x = reshape(randn(rng_s, 8), :, 1))
@@ -547,23 +552,23 @@ begin
 		insertcols!(diagnostics(fit_sig_ok, ["sigma"]), 1, :sigma => "<lower=0>"))
 end
 
-# ╔═╡ 74611aaf-d1de-495c-a12f-4c5a5a6cb8a1
+# ╔═╡ 4e71c39b-39ae-45af-a77f-da42b2664d89
 stanc_warnings(stan_sigma_unconstrained) |> Base.Text
 
-# ╔═╡ 530196ef-1c19-4135-907d-939dd614a94a
+# ╔═╡ 651ae170-baf1-4ea4-8101-98667da7faae
 md"
 Without the constraint the sampler keeps proposing negative scales, which are rejected (the console of the run is full of informational messages about this).
 "
 
-# ╔═╡ 62d713df-0297-4789-a00d-fc787df5f9b2
+# ╔═╡ b9e42134-71f2-49ea-8821-e96565ef10ce
 md" ### High dimensions: random-walk Metropolis."
 
-# ╔═╡ f60671d1-f1a5-4bbf-909c-f622a80ff686
+# ╔═╡ 05052757-1a85-45ac-9b9b-deed3e5dbabc
 md"
 For a ``d``-dimensional unit normal with jumps ``\text{normal}(0, (2.4/\sqrt{d})^2 I)`` the efficiency of Metropolis is about ``0.33/d``. A quick check with ``d = 10`` and ``d = 50``, 20,000 iterations, ESS of the first coordinate:
 "
 
-# ╔═╡ b7d34c20-3e0d-4f84-9afe-bf34d1f2c8cf
+# ╔═╡ 424519fc-89a6-43c2-9cfd-fddc69aab2b6
 let
 	rng = Xoshiro(127)
 	DataFrame(map([10, 50]) do d
@@ -581,15 +586,15 @@ let
 	end)
 end
 
-# ╔═╡ 3d2834cc-2610-47c5-a04a-caa2ae5566c8
+# ╔═╡ b3be1ce3-ed51-4292-954f-9b8c9f18980d
 md" ### Mixture models: an unbounded likelihood."
 
-# ╔═╡ 68e64ac1-0b2b-41a9-beda-31ddcf8e014e
+# ╔═╡ 4a514fa8-22a9-454a-8bc6-e4542ac10bdd
 md"
 The log likelihood of a two-component normal mixture as ``\sigma_1 \to 0`` with ``\mu_1`` placed on a data point: it grows without bound.
 "
 
-# ╔═╡ 6e988927-4a31-403e-bdba-4c822e4f963e
+# ╔═╡ ce787770-eb80-4c4e-8e1f-9cef37378358
 let
 	rng = Xoshiro(128)
 	y = randn(rng, 50)
@@ -598,78 +603,78 @@ let
 end
 
 # ╔═╡ Cell order:
-# ╠═b99f1a75-aa46-4201-b0c6-55d7295a6e6c
-# ╠═5fee86f6-f127-4857-9967-bb3907087959
-# ╠═86c85030-d965-4e28-a162-627728a1cc5d
-# ╟─d8f43d54-fec3-4552-8a8c-7aa92abf6d89
-# ╟─df4a032f-fcf8-4558-9e3c-237943c64365
-# ╠═44530abd-ee8a-449b-883c-4005b15959e3
-# ╟─3cf37bbc-0659-424b-bf5b-5772a33fcef8
-# ╠═f9f0392f-2229-4d50-8967-9b7a4388c459
-# ╟─0f44dcc3-3c14-477d-a2f8-98a9765c916c
-# ╠═3cf6adfc-eb18-4079-af6f-6d7ef8aabf47
-# ╠═a43833a1-115b-4652-8c01-d4ec9a8e1e05
-# ╠═418dba02-8b47-42a3-8ac6-f2e1c9b4fe0d
-# ╠═729ec38f-122e-43d2-a664-f1069c9e906c
-# ╠═0e7a3a15-6820-4be8-a88e-74d5e54cf4cc
-# ╠═d00b1550-c5b8-4ec9-9432-2f56cb597d9b
-# ╟─98203f76-39a8-47a0-91c6-588108eab777
-# ╠═2775870f-3bb2-4fa5-81cf-f484831889ef
-# ╟─730619e7-6f19-402b-b464-628ce2a38615
-# ╠═59b899c6-b431-4d02-9c0e-dab53610167d
-# ╠═fa6cc26b-ecac-4859-a2d6-33ba8d6a5e4d
-# ╠═26fa7da4-081a-4385-9a2d-365832ce7768
-# ╟─d62becc3-5ea8-4a3d-b219-62b0b45ab6c6
-# ╠═01a7335f-1189-4841-bbaf-3408149555b1
-# ╟─00c43e1f-70fb-4041-a053-4303eebe6ee8
-# ╠═ed2af1d3-064b-4919-9ec9-ea4e551335d2
-# ╠═e3c0695f-f5e9-4fff-9e05-4ea313636d2f
-# ╟─86e4cd55-30f7-4985-972e-848230a3e555
-# ╠═f2ea3e92-377c-4e0c-8cf8-2c2c844dd78c
-# ╟─23376476-9455-4403-9a09-1936552b3bff
-# ╠═c4438b02-3cad-4b89-a8d0-43ece3d81f56
-# ╠═d86b65f9-9d90-4cd6-82a9-ecd04747b78a
-# ╠═46909ce7-9a15-4790-aa20-468e99cd4db0
-# ╠═dfe9ac2c-d0f1-4a67-838a-392ff4dc996d
-# ╟─57749c94-690d-4497-ae40-e9684f80088a
-# ╠═e71e2228-fb93-4f8e-a810-5c994fc2aead
-# ╟─19027ed1-52df-46da-81f9-c0e2cb67d15f
-# ╠═f0e9a7e3-fee8-4d39-a8d3-73a4e0e9df8b
-# ╠═372c5d80-f51d-451d-b6ae-7c542db960ec
-# ╟─f4b980cf-0244-4e6b-b352-2ef3ad400237
-# ╟─80d5f40e-8957-46d8-926b-b5b8341f5057
-# ╠═d98b58c3-f07c-474a-b302-b9b2e58cd142
-# ╠═3872e3d8-67ad-4cf9-8536-cc18c94ec26e
-# ╟─5f32db06-53bb-42c2-8eb1-928c9ef0af03
-# ╟─437d14f2-54ef-46e5-9b6f-d755c2cf8a93
-# ╠═7ade95d8-1048-4c06-a5d2-4f22cf038e45
-# ╠═1365b7aa-b844-42b7-acd9-c5a63f51b6d6
-# ╟─6af2050b-6dc7-49b7-bf27-5ac5e01a5d79
-# ╠═94c069ce-f614-4e2a-9e98-5a919d7de2d4
-# ╟─bdf327ee-831f-487c-b3d9-066f84469d81
-# ╠═d72df42e-e9aa-4d3a-9751-f97bc7f7b851
-# ╟─1cfa6599-3de2-4d52-9465-3411fde9f76a
-# ╠═fe0f1f0a-4558-4a4b-be7d-d2c5d166b8d9
-# ╠═97617855-8b3a-4512-bced-9e60cb482630
-# ╟─5518ab07-a92a-488b-a2ee-9ea06e5b1d8a
-# ╠═83c5448f-cf80-4312-ace2-869e4ae6161b
-# ╟─17533c9b-39c4-49ca-87cd-f8e1ba7f0e66
-# ╟─7da865ae-94da-46f1-85b5-3e7a577effde
-# ╠═62d2206d-5107-4559-923e-1fd391530b9e
-# ╠═c6bbf1d9-09e8-412e-91a7-310c8ed7c542
-# ╠═c5f1e949-8ab2-4a67-9a58-b8f639d51ba6
-# ╠═97e2bd04-b997-4f73-aae2-f759926dfd6b
-# ╟─158b2623-ba75-4687-bbdb-17e07ec346de
-# ╟─32512371-b363-4e87-b9cb-6d0699f27ae2
-# ╠═a8d56780-d177-4f9f-aca3-7e5cffc249e3
-# ╟─ccf0d34d-c3a8-4ffd-8b19-9e5c371f9720
-# ╠═b521fbad-432d-486d-8cd6-b56bbe4924d3
-# ╠═04fb348e-6efb-4adf-bfdf-9575b3dbba32
-# ╠═74611aaf-d1de-495c-a12f-4c5a5a6cb8a1
-# ╟─530196ef-1c19-4135-907d-939dd614a94a
-# ╟─62d713df-0297-4789-a00d-fc787df5f9b2
-# ╟─f60671d1-f1a5-4bbf-909c-f622a80ff686
-# ╠═b7d34c20-3e0d-4f84-9afe-bf34d1f2c8cf
-# ╟─3d2834cc-2610-47c5-a04a-caa2ae5566c8
-# ╟─68e64ac1-0b2b-41a9-beda-31ddcf8e014e
-# ╠═6e988927-4a31-403e-bdba-4c822e4f963e
+# ╠═c23fcd80-6a6e-4a33-860f-0f69ad705d93
+# ╠═780201eb-e8ee-403f-b373-a71a6edfb026
+# ╠═9390bbbc-3ce5-48b7-9c9e-662d780c284a
+# ╟─25f025f5-dfa6-4d62-b874-5733a7f3c997
+# ╟─9f288119-1009-4b67-b7d1-264b2ea72ad1
+# ╠═27aac758-305d-4065-a8e4-96127aefa1bf
+# ╟─b506417c-2a88-45a4-a1d9-388b82943d84
+# ╠═4387bec5-910f-4ac8-9f0d-977f0fd9f6bf
+# ╟─3f6934d8-18fc-41be-b4c1-16cafb0e2215
+# ╠═7f492dcb-666a-4753-86e7-e933766327ad
+# ╠═7e0576ba-b79a-4bd3-9a45-b047d14293f4
+# ╠═e32cf5b1-240d-4528-ae61-be1e8ecc8838
+# ╠═65e5fd77-c831-4a8c-aaf7-9a21aecbe409
+# ╠═b276ecfd-e92f-46d3-8b14-e4e6b814f87b
+# ╠═d25e574b-3d86-4bdf-aed6-d82124c8c79d
+# ╟─6d43e5e6-1cf4-4a79-b444-0cee5fdb625f
+# ╠═0549fbda-e83f-4b81-8391-2d3ad5c01309
+# ╟─59a304ce-6f61-4d86-8343-aff5e994ef94
+# ╠═588edf2c-f244-4eb4-ae34-ea5ba3870614
+# ╠═b8b50b1f-e3f8-4072-89e1-bf6060b4f8ce
+# ╠═bb0e2e39-2465-4848-b33b-91f787c4e4fb
+# ╟─16915496-d3e4-4d30-b0a6-694b91464c3d
+# ╠═88634ce5-b7dc-40eb-a3f1-21f5ba1768d2
+# ╟─5bb67932-5e08-4644-b90f-29dab52b4d70
+# ╠═a16a2e29-719a-4f79-b2c0-7653ad14a3e5
+# ╠═023a35b6-c435-4a28-9312-c98ebf958bfe
+# ╟─36ec4cb1-40f4-425a-985d-b7e5954d7ce5
+# ╠═d946a49b-d2d2-49a1-8870-b9552537d028
+# ╟─68074dae-f302-4688-93f4-730e5d92fbc8
+# ╠═e0940ab4-64ba-40a8-98e8-8e7520e6ff61
+# ╠═c60e2a5e-19d8-4d92-9bb2-119112cb817b
+# ╠═115f13cb-f0c3-4c15-96b2-dc54ca3bac51
+# ╠═fe6d19e0-bbc5-455f-a87b-473ad62f7a93
+# ╟─c42855c7-f5c8-4685-8d89-4981f829e4bf
+# ╠═903c3e38-5091-4b3f-b4df-8bfd64c2d121
+# ╟─cb54e5a2-1f30-4472-9381-1b51c72a3d0e
+# ╠═bbfc735c-599e-477a-9437-a0681b257a51
+# ╠═d9edf7e8-dace-42c7-8854-6f3296194c76
+# ╟─e17aad20-8b7e-4e47-b215-88694f447bd8
+# ╟─0dbc13b8-6737-483e-a71b-0227d8272cce
+# ╠═529892e5-80dd-4289-aba1-e17364656935
+# ╠═61a47154-f7e4-4f3a-ae85-d714e44ed3b0
+# ╟─8e52e7c9-bdbb-4409-a624-2863496481b0
+# ╟─8b367e78-5c5b-4373-92d3-55f1863a4001
+# ╠═587b6062-2698-426b-8b07-d30a6e39aa59
+# ╠═c2b9f020-85bf-4f5f-a4e2-7184ccd0df9b
+# ╟─ab107ffa-fc99-4c19-ad53-d48b9230639f
+# ╠═4320c804-07fa-4fe0-abe3-8fcfbe3fc545
+# ╟─b072e5f1-11b1-41bb-bd80-f2dc672d63ed
+# ╠═2eb72200-a282-48f2-920b-55339201e1f9
+# ╟─a5a68acd-d708-4383-93df-e1edee21fe95
+# ╠═763298cd-db82-4e6a-b9a7-4ce9ced54b44
+# ╠═d4ddc6a8-77ea-4a90-abe1-e728f93c99da
+# ╟─97341039-8fbc-4b9a-93ce-422a36062577
+# ╠═e5dcc381-065f-4d30-be93-06dcb48d4adc
+# ╟─795371bb-06ca-4830-80d8-1ac369246198
+# ╟─ba3f3122-c1bc-45d0-841f-112bd453035e
+# ╠═d13c1085-feba-4c0b-8ec0-241cbdfc9aca
+# ╠═835a6c28-84d4-41a8-981f-be6abed6f182
+# ╠═aaaca0ce-7a28-4477-949d-5fc240ce899e
+# ╠═79c83138-3239-4568-84dd-db25b08b1446
+# ╟─3dada867-fcbc-417e-a825-0f17e888328c
+# ╟─adf3e069-9963-49e2-862a-6128341a99b3
+# ╠═435391b9-1ad4-4e03-a407-ecef5e7e85e6
+# ╟─4aba6c2d-43de-41fa-b68b-ef7b89a13e90
+# ╠═3cf99ac0-fe87-4ab3-9e97-e260aaa10269
+# ╠═eed48616-c37e-4cd1-9379-1d25a4750c1b
+# ╠═4e71c39b-39ae-45af-a77f-da42b2664d89
+# ╟─651ae170-baf1-4ea4-8101-98667da7faae
+# ╟─b9e42134-71f2-49ea-8821-e96565ef10ce
+# ╟─05052757-1a85-45ac-9b9b-deed3e5dbabc
+# ╠═424519fc-89a6-43c2-9cfd-fddc69aab2b6
+# ╟─b3be1ce3-ed51-4292-954f-9b8c9f18980d
+# ╟─4a514fa8-22a9-454a-8bc6-e4542ac10bdd
+# ╠═ce787770-eb80-4c4e-8e1f-9cef37378358
