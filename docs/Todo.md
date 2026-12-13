@@ -8,7 +8,12 @@ these are only listed when the difference changes what the text says.
 
 ## Issues found in CmdStan.jl
 
-* `reserve_run` (`src/run/stan.jl`) is slow when a model has many runs. For every new run
+* Fixed in CmdStan.jl 7.0.1: `reserve_run` now scans the directory once per model and
+  method and then keeps a counter, so a reservation takes about 0.1 ms however many runs
+  there are. The `cleanup` workaround below is no longer needed for speed, but still
+  saves disk space. Original report:
+
+  `reserve_run` (`src/run/stan.jl`) was slow when a model has many runs. For every new run
   it reads the whole `model.tmpdir` and then tries `k = 1, 2, ...`, checking each `k`
   against every file name. With `R` runs already in the directory (about 7 files each),
   one reservation costs about `R × 7R` string comparisons, so the total over many runs
