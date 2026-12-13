@@ -173,7 +173,7 @@ Any feedback is appreciated. Please open an issue if you have questions or sugge
 $ julia --project=. test/runtests.jl
 ```
 
-`BWP_NOTEBOOKS` (run only notebooks whose path contains this text), `BWP_NTASKS` (notebooks run at once, default 4) and `BWP_TIMEOUT` (seconds per notebook, default 1200) control the run. The test checks that every cell runs; it does not check plots or interactive behaviour.
+`BWP_NOTEBOOKS` (run only notebooks whose path matches this regular expression, e.g. `BW/25.0` or `BW/1[0-2]`), `BWP_NTASKS` (notebooks run at once, default 4) and `BWP_TIMEOUT` (seconds per notebook, default 1200) control the run. The test checks that every cell runs; it does not check plots or interactive behaviour. On GitHub, CI runs all notebooks in 9 parallel chapter groups, with CmdStan 2.40.0 built and cached as in CmdStan.jl's CI.
 
 ## Acknowledgements
 
