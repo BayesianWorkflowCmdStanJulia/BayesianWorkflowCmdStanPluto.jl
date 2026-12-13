@@ -173,6 +173,9 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/29.01-Fitting and understanding the model.jl`: the item-response model fitted with MixedModels.jl (as lme4 in the book), interpreting the estimates, a fake-data check, item and respondent intercepts (Figures 29.1-29.2).
   * `notebooks/BW/29.02-Non-centered parameterizations.jl`: the non-centered Stan models, without and with sum-to-zero constraints (Figures 29.3-29.4).
   * `notebooks/BW/29.03-Centered parameterization and comparison to lme4.jl`: centered parameterization, centered predictors, the final model and the comparison with the marginal maximum likelihood fit (Figure 29.5).
+* Chapter 30: Challenge of multimodality: Differential equation for planetary motion
+  * `notebooks/BW/30.01-The simplified model.jl`: simulated data, chains stuck in minor modes (the saved run with default initial values), the likelihood by quadrature, simulated orbits, and Pathfinder initialization (Figures 30.1-30.3, 30.5a).
+  * `notebooks/BW/30.02-The full model.jl`: the conditional likelihood of the star's position, and the full model with Pathfinder initialization (Figures 30.4, 30.5b).
 * Chapter 31: Simulation-based calibration checking in model development workflow
   * `notebooks/BW/31.01-Developing the mixture submodel.jl`: the `log_mix` bug, label switching, the ordered mixture and SBC without the fits that diverged (Figures 31.1-31.4).
   * `notebooks/BW/31.02-Developing the logistic regression submodel.jl`: a missing intercept and a duplicate prior found with SBC, simulated vs estimated values and the log likelihood as a derived quantity (Figures 31.5-31.8).

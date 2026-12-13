@@ -492,6 +492,21 @@ these are only listed when the difference changes what the text says.
 * Section 29.5 (choosing the parameterization from separate fits per group) is not illustrated.
 * Exercises 29.1-29.3: not done yet (to be decided).
 
+## Chapter 30: Planetary motion (notebooks 30.01-30.02)
+
+* The run of the simplified model with default initial values (8 chains, 500 + 500 iterations, seed 123)
+  is saved in the support package (`data/planetary`) and read by notebook 30.01 (`rerun_default_init = true`
+  runs it again): chain times 0.7 s to 2512 s (book: about 2 to 2000 s); 3 chains reach k = 1, the others
+  stay at k 3.7 (2 chains, fast), 5.8, 6.2 and 10.1 (slow); R-hat of k 2.95.
+* The likelihood by quadrature and the simulated orbits use a leapfrog integrator in Julia (as the book's
+  tools.R). Observation 35 is 0.81 from the k = 2.16 orbit and 1.95 from the k = 1.6 orbit.
+* Pathfinder, simplified model: 14 s, 6 of 40 paths failed (book 15 s, 10 of 40); MCMC from Pathfinder
+  draws 1.4 s (book 1 s), R-hat 1.00.
+* Full model: Pathfinder 4 s, 26 of 40 paths failed (book 3 s, 29 of 40); Pareto k 0.70 from a run without
+  resampling (book: good); MCMC 24 s (book 25 s), R-hat <= 1.015, no divergences.
+* Figure 30.5 shows per-chain posterior median predictions (as the book's ppc_plot2D).
+* Exercises 30.1-30.2: not done yet (to be decided).
+
 ## Chapter 31: SBC in model development (notebooks 31.01-31.03)
 
 * The simulators are written in Julia (the book uses R) and SBC uses `sbc_run`/`sbc_plot` of the support
