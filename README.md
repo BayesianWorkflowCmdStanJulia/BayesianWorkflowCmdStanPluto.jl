@@ -141,6 +141,9 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/21.01-A series of models.jl`: logistic and logarithmic learning models, non-hierarchical and hierarchical, posterior predictive simulations (Figure 21.4) and PSIS-LOO.
   * `notebooks/BW/21.02-Further model checking.jl`: test statistic, predictions per dog, calibration, PAV-adjusted residuals, prior sensitivity and leave-future-out cross validation (Figures 21.5-21.9).
   * `notebooks/BW/21.03-Summarizing inferences and simulated-data experimentation.jl`: posterior simulations of the dog parameters and fits to simulated data (Figures 21.10-21.14).
+* Chapter 22: Incremental development and testing: black cat adoptions
+  * `notebooks/BW/22.01-Synthetic data and censoring.jl`: geometric waiting time models without and with censoring, tested on simulated cats, survival curves (Figures 22.1-22.3).
+  * `notebooks/BW/22.02-Censoring as missing data and discrete outcomes.jl`: imputing the censored waiting times, and the Poisson version.
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 

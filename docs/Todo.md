@@ -333,3 +333,18 @@ these are only listed when the difference changes what the text says.
 * Prior sensitivity uses the mean-shift measure, not `priorsense`; calibration and PAV residual
   plots use own PAV code, not `reliabilitydiag`.
 * Exercises 21.1-21.5: not done yet (to be decided).
+
+## Chapter 22: Incremental development and testing: black cat adoptions (notebooks 22.01-22.02)
+
+* Uses the book's Stan programs. Survival curves use own Kaplan-Meier code (no `survival`).
+* Results match the book: simulated (0.10, 0.15) recovered; real data without censoring
+  p = (0.023, 0.027) (book 0.02, 0.03); censoring ignored on simulated data gives (0.044, 0.045)
+  (book 0.04, 0.05). Censored, imputation (both versions) and Poisson models agree
+  (real data p about 0.0174 and 0.0206).
+* Additions: imputation and Poisson models also fit to the real data (R fits them only to
+  simulated data); Kaplan-Meier curves of the real data against model 2's predictive curves.
+  These show that a constant daily adoption probability does not fit.
+* The imputation model on the real data (11,005 imputed times) takes about 170 s.
+* Not done: the varying-effects model (`adoptions_varying.stan`) at the end of the R script,
+  which the book does not discuss.
+* Exercises 22.1-22.2: not done yet (to be decided).
