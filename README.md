@@ -169,6 +169,10 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/28.01-Priors for regression coefficients.jl`: flat, wide normal, scaled normal, regularized horseshoe and R2D2 priors; implied priors on R², posterior and LOO-R², LOO comparison (Figures 28.1-28.3).
   * `notebooks/BW/28.02-Marginal posteriors and model checking.jl`: marginal posteriors with the R2D2 prior, nearly collinear coefficients, posterior predictive and LOO-PIT checks (Figures 28.4-28.6).
   * `notebooks/BW/28.03-Projection predictive variable selection.jl`: projection predictive variable selection for the math and Portuguese grades, implemented for the Gaussian model (Figures 28.8-28.14).
+* Chapter 29: Sampling problems with latent variables: No vehicles in the park
+  * `notebooks/BW/29.01-Fitting and understanding the model.jl`: the item-response model fitted with MixedModels.jl (as lme4 in the book), interpreting the estimates, a fake-data check, item and respondent intercepts (Figures 29.1-29.2).
+  * `notebooks/BW/29.02-Non-centered parameterizations.jl`: the non-centered Stan models, without and with sum-to-zero constraints (Figures 29.3-29.4).
+  * `notebooks/BW/29.03-Centered parameterization and comparison to lme4.jl`: centered parameterization, centered predictors, the final model and the comparison with the marginal maximum likelihood fit (Figure 29.5).
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 

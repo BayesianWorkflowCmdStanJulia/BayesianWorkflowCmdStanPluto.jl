@@ -475,3 +475,19 @@ these are only listed when the difference changes what the text says.
   failures, Medu and schoolsup.
 * Not done: re-running MCMC with the selected predictors (Section 28.5, "Using the selected model").
 * Exercises 28.1-28.2: not done yet (to be decided).
+
+## Chapter 29: No vehicles in the park (notebooks 29.01-29.03)
+
+* lme4's `glmer` is replaced by MixedModels.jl (added to the notebooks' project), which also uses the
+  Laplace approximation. The fit with `n_skipped_full` reproduces the book exactly (-2.42 (0.45), 0.07,
+  0.08, 0.03; sds 1.92 and 2.31). The fit with the uncentered `n_responses_full` ends at intercept -1.27
+  and item sd 2.40 (book -1.50 and 2.31), probably an optimizer difference.
+* Fake-data refit: -1.79 (0.57), item sd 2.89 (book, other simulated values, -1.88 (0.53), 2.65).
+* MixedModels has no `condVar` for GLMMs; the conditional standard deviations of Figure 29.5 come from
+  the Laplace approximation, diag(inv(Z'WZ + diag(1/sigma^2))).
+* Stan, 200 + 200 iterations: model 1 a sd 0.50, R-hat 1.11, ESS 31 (book 0.43, 1.09, 49); model 2
+  sigma_item R-hat 1.14, ESS 22 (book 1.14, 28); model 3 sigma_item ESS 1573 (book 1905).
+  The book's summaries show a fourth coefficient b[4]; the book's code (and these notebooks) has 3 predictors.
+* Final model: 188 s vs 116 s for the short run (+62%, book +50%), 12 times the MixedModels fit (book 20).
+* Section 29.5 (choosing the parameterization from separate fits per group) is not illustrated.
+* Exercises 29.1-29.3: not done yet (to be decided).
