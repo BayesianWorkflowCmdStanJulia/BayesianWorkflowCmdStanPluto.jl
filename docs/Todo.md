@@ -391,5 +391,5 @@ these are only listed when the difference changes what the text says.
   model 10's means ended in a poor mode (R-hat 1.29), unlike the book.
 * Model 11 vs model 8 LOO: -30.3 (17.1), max k 1.5 for model 11 (book gives no numbers).
 * Not done: Figures 25.3 and 25.6 (sketches of the geometry).
-* Exercises 25.1-25.7: not done yet (to be decided); 25.2-25.5 need the PGA tour 2024 data
-  (`pga-tour-2024.rds`), which is not in the book repository.
+* Exercises 25.1-25.7: not done yet (to be decided); 25.2-25.5 use the PGA tour 2024 data in
+  `exercises/chapter_25/pga-tour-2024.rds` of the book repository (an R data file, to convert).
