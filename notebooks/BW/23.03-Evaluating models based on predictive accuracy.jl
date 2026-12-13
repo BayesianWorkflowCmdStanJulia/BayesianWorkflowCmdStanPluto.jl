@@ -475,10 +475,12 @@ begin
 	fit_cont = fitwc("continuous", stan_continuous)
 	fit_sqrt_cont_noj = fitwc("sqrt_continuous_nojacobian", stan_sqrt_continuous_nojacobian)
 	fit_sqrt_cont = fitwc("sqrt_continuous", stan_sqrt_continuous)
-	t_sqrt_discr = @elapsed fit_sqrt_discr = fitwc("sqrt_discrete", stan_sqrt_discrete)
+	# integrate_1d in the generated quantities can throw, which ends a chain (it does on Linux): keep the result anyway
+	t_sqrt_discr = @elapsed fit_sqrt_discr = stan(StanModel("worldcup_sqrt_discrete", stan_sqrt_discrete), Sample();
+		data = wc_data, seed = 1, throw_on_error = false)
 	loos = Dict(n => loo_of(f) for (n, f) in ["discr" => fit_discr, "cont_midp" => fit_cont_midp, "cont" => fit_cont,
 		"sqrt_cont_noj" => fit_sqrt_cont_noj, "sqrt_cont" => fit_sqrt_cont, "sqrt_discr" => fit_sqrt_discr])
-	(sqrt_discrete_seconds = round(t_sqrt_discr), max_k = Dict(n => round(maximum(l[3]); digits = 2) for (n, l) in loos))
+	(sqrt_discrete_seconds = round(t_sqrt_discr), sqrt_discrete_cmdstan_success = success(fit_sqrt_discr), max_k = Dict(n => round(maximum(l[3]); digits = 2) for (n, l) in loos))
 end
 
 # ╔═╡ 2238d0a5-26d5-41d9-99d7-5a68c489fe17

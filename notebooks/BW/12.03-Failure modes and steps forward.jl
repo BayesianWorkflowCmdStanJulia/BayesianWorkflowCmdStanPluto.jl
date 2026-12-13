@@ -75,8 +75,10 @@ model {
 
 # ╔═╡ 418dba02-8b47-42a3-8ac6-f2e1c9b4fe0d
 begin
-	fit_noprior = stan(StanModel("logit_noprior", stan_logit_noprior), Sample(); data = sep_data, seed = 1)
-	diagnostics(fit_noprior, ["alpha", "beta.1"])
+	# with an improper posterior a chain can fail (it does on Linux), so keep the result anyway
+	fit_noprior = stan(StanModel("logit_noprior", stan_logit_noprior), Sample(); data = sep_data, seed = 1,
+		throw_on_error = false)
+	(cmdstan_success = success(fit_noprior), diagnostics = diagnostics(fit_noprior, ["alpha", "beta.1"]))
 end
 
 # ╔═╡ 729ec38f-122e-43d2-a664-f1069c9e906c
