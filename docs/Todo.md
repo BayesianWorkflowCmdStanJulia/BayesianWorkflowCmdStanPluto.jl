@@ -348,3 +348,14 @@ these are only listed when the difference changes what the text says.
 * Not done: the varying-effects model (`adoptions_varying.stan`) at the end of the R script,
   which the book does not discuss.
 * Exercises 22.1-22.2: not done yet (to be decided).
+
+## Chapter 23: Debugging a model: World Cup football (notebooks 23.01-23.03)
+
+* Uses the book's Stan programs. All results match the book: the first-try fit (b 0.45,
+  sigma_a 0.17, sigma_y 0.42), the coverage problem (69% of games in the 95% intervals),
+  discrete and continuous fits (b 1.07, sigma 1.49/1.52), LOO -32.9 (book -31.9), -0.6/-7.6/-8.1
+  (book -0.5/-7.6/-8.4), and mean probabilities 0.125/0.136/0.140/0.142.
+* `worldcup_fixed.stan` declares `log_lik` but does not compute it; the LOO comparison with
+  the no-prior model computes the t log densities in Julia (book gives no numbers: -4.2, se 3.3).
+* LOO-PIT uses own randomized discrete PIT (book: `ppc_loo_pit_ecdf`).
+* Exercises 23.1-23.2: not done yet (to be decided).

@@ -144,6 +144,10 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
 * Chapter 22: Incremental development and testing: black cat adoptions
   * `notebooks/BW/22.01-Synthetic data and censoring.jl`: geometric waiting time models without and with censoring, tested on simulated cats, survival curves (Figures 22.1-22.3).
   * `notebooks/BW/22.02-Censoring as missing data and discrete outcomes.jl`: imputing the censored waiting times, and the Poisson version.
+* Chapter 23: Debugging a model: World Cup football
+  * `notebooks/BW/23.01-Finding the bug.jl`: team abilities from score differentials, the posterior predictive check that reveals the bug, and the corrected model (Figures 23.1-23.5).
+  * `notebooks/BW/23.02-Prior rankings and a discrete-data model.jl`: the model without prior rankings (Figure 23.6), discrete models with latent or integrated continuous outcomes.
+  * `notebooks/BW/23.03-Evaluating models based on predictive accuracy.jl`: LOO comparisons of continuous, discrete and square-root models, mean predictive probabilities, Poisson models, LOO-PIT.
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 
