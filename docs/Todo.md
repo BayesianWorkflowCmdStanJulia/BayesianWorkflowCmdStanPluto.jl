@@ -424,3 +424,30 @@ these are only listed when the difference changes what the text says.
 * Figure 26.10: the panel for track WSF1 T1 with chum is not done.
 * Run times: about 300-470, 90-135, 365 and 540 s.
 * Exercises 26.1-26.3: not done yet (to be decided).
+
+## Chapter 27: Time-series decomposition for birthdays (notebooks 27.01-27.04)
+
+* The additive model of Section 27.2 (`stan_glmer`, not in the book's code) is written in Stan with
+  sum-to-zero group effects; with an unconstrained intercept the chains mixed very poorly (R-hat 1.5).
+* The Stan programs are the book's, with `gpbasisfun_functions.stan` inlined instead of `#include`d.
+  Pathfinder runs use the settings of the book's later models (history size 50, no resampling) for
+  all models; the Pathfinder Pareto k is computed from `lp__ - lp_approx__`.
+* Model 1 matches the book (mode -0.06, 1.13, 0.18, 0.81; Laplace k 0.70, book 1.0; Pathfinder k 1.1,
+  book 0.94; length scale 478 days, book about 485). In 4 seeds, no short run with default initial
+  values got stuck in the minor mode of Figure 27.9. Dropping the intercept (model 1b) was not faster.
+* Models 2-4 match the book (periodic length scale 90 days; 33% and 9% of variance, book 36% and 8%;
+  day-of-week coefficients as in the book; 89% and 90% explained).
+* Model 5 (regularized horseshoe, non-centered): all iterations hit the maximum treedepth, as in the
+  book, but the short run is not usable (PSIS-LOO far below model 4), while the book says its
+  predictions look reasonable.
+* The short runs (100 + 100 iterations) of models 6-8 have R-hat up to 2.5 for the GP
+  hyperparameters; the book uses them only for rough comparisons, as here.
+* LOO (short runs): each component improves elpd by hundreds to thousands; Student-t best, regularized
+  horseshoe -12.5 (se 3.9) behind (the book reports no numbers).
+* Figures 27.15-27.16 show the floating days at their 1988 dates, as the book's code does (the
+  captions say 1968). Figure 27.1 (from Levy et al.) and 27.7 (GP prior draws) are not reproduced.
+* Final model (4 x 1000 draws, adapt_delta 0.95, 623 s): nu 0.71 (book about 0.6); Pr(negative
+  effect) 0.94 for April 1st and 0.82 for Halloween (book 0.92 and 0.83). sigma_f4 and nu_f4 mix
+  poorly (R-hat 1.34 and 1.22, bulk ESS about 10) and 62% of the iterations hit the maximum treedepth.
+* Run times: about 1, 3.5, 9.5 and 14 minutes.
+* Exercises 27.1-27.7: not done yet (to be decided).

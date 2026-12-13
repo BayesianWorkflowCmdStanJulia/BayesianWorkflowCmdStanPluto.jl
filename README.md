@@ -160,6 +160,11 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/26.02-State decoding and model checking.jl`: forward-backward state probabilities, forward-filtering backward-sampling, state-dependent distributions, pseudo-residuals and posterior predictive state sequences (Figures 26.6-26.9).
   * `notebooks/BW/26.03-Covariates in the transition probabilities.jl`: chum, sex and time of day in the transition probabilities.
   * `notebooks/BW/26.04-Varying intercepts by track.jl`: non-centered varying intercepts by track (Figure 26.10).
+* Chapter 27: Model building: time-series decomposition for birthdays
+  * `notebooks/BW/27.01-The data and additive decompositions.jl`: births per day 1969-1988, averages by day of week and day of year, and an additive multilevel model (Figures 27.2-27.6).
+  * `notebooks/BW/27.02-Gaussian process models and the inference workflow.jl`: Hilbert space GP models 1-4 with optimization, Laplace, short MCMC and Pathfinder initialization (Figures 27.8-27.13).
+  * `notebooks/BW/27.03-Special days and priors for the day-of-year effects.jl`: models 5-8 with day-of-year and floating special-day effects, normal, Student-t and regularized horseshoe priors, PSIS-LOO (Figures 27.14-27.15).
+  * `notebooks/BW/27.04-The final model.jl`: the Student-t model with longer chains (Figure 27.16).
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 
@@ -173,7 +178,7 @@ Any feedback is appreciated. Please open an issue if you have questions or sugge
 $ julia --project=. test/runtests.jl
 ```
 
-`BWP_NOTEBOOKS` (run only notebooks whose path matches this regular expression, e.g. `BW/25.0` or `BW/1[0-2]`), `BWP_NTASKS` (notebooks run at once, default 4) and `BWP_TIMEOUT` (seconds per notebook, default 1200) control the run. The test checks that every cell runs; it does not check plots or interactive behaviour. On GitHub, CI runs all notebooks in 9 parallel chapter groups, with CmdStan 2.40.0 built and cached as in CmdStan.jl's CI.
+`BWP_NOTEBOOKS` (run only notebooks whose path matches this regular expression, e.g. `BW/25.0` or `BW/1[0-2]`), `BWP_NTASKS` (notebooks run at once, default 4) and `BWP_TIMEOUT` (seconds per notebook, default 1200) control the run. The test checks that every cell runs; it does not check plots or interactive behaviour. On GitHub, CI runs all notebooks in 10 parallel chapter groups, with CmdStan 2.40.0 built and cached as in CmdStan.jl's CI.
 
 ## Acknowledgements
 
