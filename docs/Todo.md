@@ -359,3 +359,21 @@ these are only listed when the difference changes what the text says.
   the no-prior model computes the t log densities in Julia (book gives no numbers: -4.2, se 3.3).
 * LOO-PIT uses own randomized discrete PIT (book: `ppc_loo_pit_ecdf`).
 * Exercises 23.1-23.2: not done yet (to be decided).
+
+## Chapter 24: Leave-one-out cross validation model checking and comparison: roaches (notebooks 24.01-24.03)
+
+* One Stan program for the four models with `brms`-like priors (the intercept prior is
+  student_t(3, 0, 2.5) for centered predictors; brms centers its location on the data).
+* No moment matching in CmdStan: observations with Pareto k > 0.7 are refit exactly (reloo).
+  The Poisson elpd is -5501 (book -5477 with moment matching); the comparisons match the book
+  (Poisson subsets, NB vs Poisson -4619 (687), book -4595 (680)). Without refits -4576, which
+  matches the book's -4574.
+* The varying-intercept model has 198 high k (book 194), so it uses no refits. K-fold uses the
+  integrated predictive density for left-out apartments: NB -4.8 (7.7) vs PSIS and -1.7 (7.1)
+  vs K-fold (book -0.7 and -0.6). In 3 of 10 folds one draw had non-finite integrate_1d
+  log_lik; such draws are dropped.
+* Integrated LOO (-878.5), ZINB (-858.9, NB -23.2) and treatment relevance (-8.4, 4.6) match.
+* Own implementations: discrete rootogram, KDE overlay, randomized PIT/LOO-PIT ECDF (no POT
+  test), reliability diagrams; prior sensitivity uses the mean-shift measure, not priorsense.
+  WAIC is not computed.
+* Exercises 24.1-24.2: not done yet (to be decided).
