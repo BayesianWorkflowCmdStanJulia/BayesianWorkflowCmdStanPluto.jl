@@ -152,6 +152,9 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/24.01-Poisson and negative binomial models.jl`: posterior and LOO predictive checks (density overlay, discrete rootogram, PIT-ECDF, LOO-PIT, reliability diagram) and PSIS-LOO comparisons (Figures 24.1-24.11).
   * `notebooks/BW/24.02-Poisson model with varying intercepts.jl`: failing PSIS-LOO, K-fold cross validation and integrated LOO (Figures 24.12-24.17).
   * `notebooks/BW/24.03-Zero-inflated negative binomial model.jl`: calibration, treatment effect as a ratio of expected counts, prior sensitivity and the predictive relevance of the treatment (Figures 24.18-24.21).
+* Chapter 25: Model building and expansion: golf putting
+  * `notebooks/BW/25.01-Logistic regression and a model from first principles.jl`: logistic regression, the geometry-based model, and the check against the new data (Figures 25.1-25.5).
+  * `notebooks/BW/25.02-Model expansion for the new data.jl`: angle and distance model, Pathfinder initialization, error terms, integrated PSIS-LOO and the constant-error model (Figures 25.7-25.10).
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 

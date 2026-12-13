@@ -377,3 +377,19 @@ these are only listed when the difference changes what the text says.
   test), reliability diagrams; prior sensitivity uses the mean-shift measure, not priorsense.
   WAIC is not computed.
 * Exercises 24.1-24.2: not done yet (to be decided).
+
+## Chapter 25: Model building and expansion: golf putting (notebooks 25.01-25.02)
+
+* Uses the book's Stan programs. For the multiplicative-error models, the integrated `log_lik`
+  of `golf_log_lik.stan` is added to the generated quantities: standalone generated quantities
+  with a different parameter set fail in CmdStan ("Mismatch between model and fitted_parameters").
+* All reported numbers match the book (a 2.23, b -0.26, sigma 1.53 degrees; model 4: 1.02,
+  0.08, 0.003; LOO -0.4 (0.3) and -12.9 (4.5), book -0.6 and -13.0; final model 0.872, 0.132,
+  4.33, 1.05, 0.0006).
+* Initialization: Pathfinder for models 3, 5, 10, 11 (without inits); model 7 starts at model
+  6's means, and model 8's Pathfinder at model 7's means. Pathfinder for model 11 started from
+  model 10's means ended in a poor mode (R-hat 1.29), unlike the book.
+* Model 11 vs model 8 LOO: -30.3 (17.1), max k 1.5 for model 11 (book gives no numbers).
+* Not done: Figures 25.3 and 25.6 (sketches of the geometry).
+* Exercises 25.1-25.7: not done yet (to be decided); 25.2-25.5 need the PGA tour 2024 data
+  (`pga-tour-2024.rds`), which is not in the book repository.
