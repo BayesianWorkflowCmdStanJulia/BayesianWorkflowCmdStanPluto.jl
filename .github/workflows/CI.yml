@@ -39,6 +39,7 @@ jobs:
           - { name: '25', filter: 'BW/25' }
           - { name: '26', filter: 'BW/26' }
           - { name: '27-29', filter: 'BW/2[7-9]' }
+          - { name: '30-31', filter: 'BW/3[01]' }
     env:
       CMDSTAN: ${{ github.workspace }}/.cmdstan/cmdstan-${{ matrix.cmdstan }}
       BWP_NOTEBOOKS: ${{ matrix.chapters.filter }}

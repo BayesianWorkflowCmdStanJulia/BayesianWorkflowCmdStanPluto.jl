@@ -491,3 +491,20 @@ these are only listed when the difference changes what the text says.
 * Final model: 188 s vs 116 s for the short run (+62%, book +50%), 12 times the MixedModels fit (book 20).
 * Section 29.5 (choosing the parameterization from separate fits per group) is not illustrated.
 * Exercises 29.1-29.3: not done yet (to be decided).
+
+## Chapter 31: SBC in model development (notebooks 31.01-31.03)
+
+* The simulators are written in Julia (the book uses R) and SBC uses `sbc_run`/`sbc_plot` of the support
+  package with M = 100 thinned draws (the book's rank plots use 400). The log likelihood derived quantity
+  is a generated quantity, computed with the correct linear predictor, instead of SBC's `derived_quantities`.
+* Mixture submodel (N = 50 as in the book's code, the text says 30): with fixed `log_mix`, 6 of 10
+  simulated datasets give R-hat > 1.5 (label switching); ordered version: 24 of 100 SBC fits had
+  divergent transitions (book: roughly 1 in 4); the remaining ranks pass.
+* Logistic submodel: with 10 simulations the first version fails for beta and log_lik, as in the book.
+  For the merged-intercept version the book's 10 simulations flag beta[1]; these 10 do not, so 100
+  simulations are added (beta[1] and log_lik then fail clearly).
+* Combined model: 45 of 200 fits with divergent transitions, all with a Fano factor below 1.8; with
+  rejection 2 of 500 fits diverge, all variables pass; 95% coverage for beta[1] 0.936 (95% interval
+  0.91-0.95; book: consistent with 93-97%); the 90% interval of beta[2] excludes 0 in 48% (book about 50%).
+* Figures 31.6 and 31.11 show mean ± 1.645 sd instead of the 90% central posterior intervals.
+* Exercises 31.1-31.2: not done yet (to be decided).

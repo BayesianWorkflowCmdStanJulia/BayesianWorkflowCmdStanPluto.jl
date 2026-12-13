@@ -173,6 +173,10 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
   * `notebooks/BW/29.01-Fitting and understanding the model.jl`: the item-response model fitted with MixedModels.jl (as lme4 in the book), interpreting the estimates, a fake-data check, item and respondent intercepts (Figures 29.1-29.2).
   * `notebooks/BW/29.02-Non-centered parameterizations.jl`: the non-centered Stan models, without and with sum-to-zero constraints (Figures 29.3-29.4).
   * `notebooks/BW/29.03-Centered parameterization and comparison to lme4.jl`: centered parameterization, centered predictors, the final model and the comparison with the marginal maximum likelihood fit (Figure 29.5).
+* Chapter 31: Simulation-based calibration checking in model development workflow
+  * `notebooks/BW/31.01-Developing the mixture submodel.jl`: the `log_mix` bug, label switching, the ordered mixture and SBC without the fits that diverged (Figures 31.1-31.4).
+  * `notebooks/BW/31.02-Developing the logistic regression submodel.jl`: a missing intercept and a duplicate prior found with SBC, simulated vs estimated values and the log likelihood as a derived quantity (Figures 31.5-31.8).
+  * `notebooks/BW/31.03-Putting it together.jl`: the combined model, rejecting simulated datasets by their Fano factor, SBC with 500 simulations, coverage and simulated vs estimated values (Figures 31.9-31.11).
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 
@@ -186,7 +190,7 @@ Any feedback is appreciated. Please open an issue if you have questions or sugge
 $ julia --project=. test/runtests.jl
 ```
 
-`BWP_NOTEBOOKS` (run only notebooks whose path matches this regular expression, e.g. `BW/25.0` or `BW/1[0-2]`), `BWP_NTASKS` (notebooks run at once, default 4) and `BWP_TIMEOUT` (seconds per notebook, default 1200) control the run. The test checks that every cell runs; it does not check plots or interactive behaviour. On GitHub, CI runs all notebooks in 10 parallel chapter groups, with CmdStan 2.40.0 built and cached as in CmdStan.jl's CI.
+`BWP_NOTEBOOKS` (run only notebooks whose path matches this regular expression, e.g. `BW/25.0` or `BW/1[0-2]`), `BWP_NTASKS` (notebooks run at once, default 4) and `BWP_TIMEOUT` (seconds per notebook, default 1200) control the run. The test checks that every cell runs; it does not check plots or interactive behaviour. On GitHub, CI runs all notebooks in 11 parallel chapter groups, with CmdStan 2.40.0 built and cached as in CmdStan.jl's CI.
 
 ## Acknowledgements
 
