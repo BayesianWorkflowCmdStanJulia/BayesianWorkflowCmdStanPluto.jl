@@ -155,6 +155,11 @@ This project is a work in progress. The notebooks follow *Bayesian Workflow* (Ge
 * Chapter 25: Model building and expansion: golf putting
   * `notebooks/BW/25.01-Logistic regression and a model from first principles.jl`: logistic regression, the geometry-based model, and the check against the new data (Figures 25.1-25.5).
   * `notebooks/BW/25.02-Model expansion for the new data.jl`: angle and distance model, Pathfinder initialization, error terms, integrated PSIS-LOO and the constant-error model (Figures 25.7-25.10).
+* Chapter 26: Model building with latent variables: Markov models for animal movement
+  * `notebooks/BW/26.01-A hidden Markov model for white shark movements.jl`: shark tracks, step lengths and turning angles, the two-state HMM with the forward algorithm, ordered means, non-exchangeable priors and relabeling (Figures 26.1-26.5).
+  * `notebooks/BW/26.02-State decoding and model checking.jl`: forward-backward state probabilities, forward-filtering backward-sampling, state-dependent distributions, pseudo-residuals and posterior predictive state sequences (Figures 26.6-26.9).
+  * `notebooks/BW/26.03-Covariates in the transition probabilities.jl`: chum, sex and time of day in the transition probabilities.
+  * `notebooks/BW/26.04-Varying intercepts by track.jl`: non-centered varying intercepts by track (Figure 26.10).
 
 Parts of the book not covered yet, and results that deviate from the book, are listed by chapter in [docs/Todo.md](docs/Todo.md).
 

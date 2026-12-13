@@ -393,3 +393,34 @@ these are only listed when the difference changes what the text says.
 * Not done: Figures 25.3 and 25.6 (sketches of the geometry).
 * Exercises 25.1-25.7: not done yet (to be decided); 25.2-25.5 use the PGA tour 2024 data in
   `exercises/chapter_25/pga-tour-2024.rds` of the book repository (an R data file, to convert).
+
+## Chapter 26: Markov models for animal movement (notebooks 26.01-26.04)
+
+* Data: the positions of `sharks.HMMtracks.df` in `whiteshark_trackdata.RData` are converted to
+  `sharks/whiteshark_tracks.csv` (support package). Step lengths and turning angles are computed in
+  the notebook (great-circle distance on a sphere of radius 6371 km and initial bearings) instead of
+  with `moveHMM::prepData`; small differences from moveHMM's values are possible.
+* Figure 26.1: the book's code selects the two tracks with `SharksexTrackNo == c("WSF1 T1", "WSF1 T10")`,
+  which in R compares alternating rows (a possible bug), so the book shows about half of the points.
+* The generated quantities of `step_turn_hmm.stan` are kept, but the forward and backward variables
+  are local, and only `state1_prob`, `state_sequence`, `pseudo_residuals` and `llike` are saved
+  (every 4th draw). Otherwise the output would be 8 vectors of length 4584 per draw.
+* Figures 26.2-26.4 show densities by chain instead of histograms. The ordered model has 2 of 10
+  chains stuck at mu[1] = mu[2] (lp__ -2680 vs -2237); with non-exchangeable priors 3 of 10 chains
+  have mu[1] > mu[2]. The exchangeable model uses 4 chains (the book's code; the text says 10).
+* The book's printed summary of the exchangeable fit has lp__ about -424, but its Figures 26.2-26.3
+  show lp__ between -2700 and -2245, as here (-2236). The summary was perhaps made with a subset.
+* Results: omega 0.96 (0.95, 0.97) and 0.04 (0.03, 0.05), as in the book; delta (0.50, 0.50) with
+  interval (0.36, 0.65), wider than the book's (0.41, 0.55). The book says mean step lengths of 8 and
+  22 m per 5 minutes; the estimates are 0.079 and 0.215 km.
+* Figure 26.9 is an approximation (decoded and simulated state-1 proportions of track WSF1 T1, with
+  a line for the observations without chum). Chum observations are decoded as state 1 in 99% of
+  the draws.
+* Covariate models: with the book's initial values, the 4 chains of the covariate model switched
+  labels (R-hat 1.7) and one chain of the varying-intercept model got stuck in warmup. All chains are
+  started at the relabeled means of the basic HMM. The varying-intercept model uses 4 chains instead
+  of the book's 1; the centered version (divergences, according to the book) is not in the book's
+  repository and not fitted. The book reports no coefficients.
+* Figure 26.10: the panel for track WSF1 T1 with chum is not done.
+* Run times: about 300-470, 90-135, 365 and 540 s.
+* Exercises 26.1-26.3: not done yet (to be decided).
