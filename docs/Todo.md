@@ -180,6 +180,9 @@ these are only listed when the difference changes what the text says.
 * Deviation (12.04): with normal(0, 1) priors the (0.1, 0.2) sum of exponentials still has 31
   divergent transitions; the book reports a stable fit. Exercise 12.3 finds normal(0, 0.5)
   priors give a clean fit.
+* Note (12.03): on Linux (CI) CmdStan stops a chain of the improper-posterior fit (no priors,
+  separated data) early. The notebook keeps the result (`throw_on_error = false`) and shows and
+  plots the draws of the chains that finished; on macOS all chains finish.
 * Note (12.04): `underdetermined.R` has a typo that sums four of its eight observations into
   one value; they are kept separate here.
 * Exercise 12.4(d): no setting with mixing problems was found with the positivity
@@ -358,6 +361,9 @@ these are only listed when the difference changes what the text says.
 * `worldcup_fixed.stan` declares `log_lik` but does not compute it; the LOO comparison with
   the no-prior model computes the t log densities in Julia (book gives no numbers: -4.2, se 3.3).
 * LOO-PIT uses own randomized discrete PIT (book: `ppc_loo_pit_ecdf`).
+* Note (23.03): on Linux (CI) `integrate_1d` in the generated quantities of the discrete
+  square-root model can throw, which stops that chain (345 of 1000 draws in one run). The
+  notebook keeps the result and computes LOO from the chains that finished; on macOS all chains finish.
 * Exercises 23.1-23.2: not done yet (to be decided).
 
 ## Chapter 24: Leave-one-out cross validation model checking and comparison: roaches (notebooks 24.01-24.03)

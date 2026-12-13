@@ -7,21 +7,9 @@
 
 ### Cloning the repository
 
-```
-# Cd to where you would like to clone to
-$ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl.git BayesianWorkflowCmdStanPluto
-$ cd BayesianWorkflowCmdStanPluto/notebooks
-$ julia
-```
-and in the Julia REPL:
-
-```
-julia> using Pluto
-julia> Pluto.run()
-julia>
-```
-
-Pluto opens a notebook in your default browser.
+See "Usage" in README.md: clone this project and BayesianWorkflowCmdStanPlutoSupport.jl side by side
+in `~/.julia/dev` (Project.toml finds the support package there), instantiate, and start Pluto
+from the `notebooks` folder.
 
 ### Extract .jl from Jupyter notebook (`jupytext` needs to be installed)
 
