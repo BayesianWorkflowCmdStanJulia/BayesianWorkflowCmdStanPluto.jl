@@ -780,7 +780,7 @@ sim_truth = (mu_beta = -0.82, sigma_alpha = 0.82, sigma_beta = 1.56, sigma_gamma
 # ╔═╡ 33f752f2-f6f6-4b40-9b36-7d8b7c83db81
 let
 	p = posterior_df(fit_sim32)
-	DataFrame(variable = string.(keys(sim_truth)), truth = collect(sim_truth),
+	DataFrame(variable = collect(string.(keys(sim_truth))), truth = collect(sim_truth),
 		q05 = [quantile(p[:, string(k)], 0.05) for k in keys(sim_truth)],
 		q95 = [quantile(p[:, string(k)], 0.95) for k in keys(sim_truth)],
 		realized = [missing, std(sim32.truth.alpha), std(sim32.truth.beta), std(sim32.truth.gamma)])
