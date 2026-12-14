@@ -6,7 +6,7 @@
 
 BayesianWorkflowCmdStanPluto is a Julia project that uses Pluto notebooks to work through the steps of a Bayesian workflow: building a model, checking priors by simulation, fitting, checking the computation, checking the model against the data, and comparing and expanding models.
 
-The notebooks use Stan (the `cmdstan` executable) as the underlying mcmc implementation, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7. Support functions and datasets come from [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl). Plots use (Cairo)Makie.jl; model comparison (PSIS-LOO and WAIC) uses PSIS.jl.
+The notebooks use Stan (the `cmdstan` executable) as the underlying mcmc implementation, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7. Support functions and datasets come from [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl). Each notebook loads both (`using CmdStan` and `using BayesianWorkflowCmdStanPlutoSupport`); the support functions on CmdStan.jl results (`posterior_df`, `fit_summary`, `sbc_run`, …) are in the support package's `CmdStanExt` extension, which loads with CmdStan.jl. Plots use (Cairo)Makie.jl; model comparison (PSIS-LOO and WAIC) uses PSIS.jl.
 
 ## Usage
 

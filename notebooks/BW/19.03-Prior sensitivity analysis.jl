@@ -15,7 +15,10 @@ begin
 	# Graphics related packages
 	using CairoMakie
 
-	# Support functions, data and CmdStan.jl
+	# Stan, through CmdStan.jl
+	using CmdStan
+
+	# Support functions and data
 	using BayesianWorkflowCmdStanPlutoSupport
 end
 
