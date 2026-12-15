@@ -36,40 +36,6 @@ md"""
 Sections 19.1 and 19.2 of the book (`coronavirus/coronavirus.R`): in April 2020, 50 of 3330 residents of Santa Clara County tested positive for SARS-CoV-2 antibodies. With uncertain specificity and sensitivity of the test, what do the data say about the prevalence?
 """
 
-# ╔═╡ 35a826fb-65e6-4660-9987-0b2316fdada2
-# shortest posterior interval (Liu, Gelman and Zheng 2015), optionally including bounds of the parameter space
-function spin(x; lower = nothing, upper = nothing, conf = 0.95)
-	x = sort(vec(x))
-	lower === nothing || (x = [lower; x])
-	upper === nothing || (x = [x; upper])
-	n = length(x)
-	gap = round(Int, conf * n)
-	width = x[(gap + 1):n] .- x[1:(n - gap)]
-	i = argmin(width)
-	(x[i], x[i + gap])
-end;
-
-# ╔═╡ 5a58affc-b1f4-4bb0-8e56-ff6dc1542c1b
-# posterior densities when the prior (top row) or the likelihood (bottom row) is power scaled by α
-function powerscale_dens(post, vars; alphas = (0.5, 1.0, 2.0), xlims = nothing)
-	f = Figure(; size = (1000, 480))
-	for (r, (comp, lr)) in enumerate([("Prior power-scaling", post.lprior), ("Likelihood power-scaling", post.log_lik)])
-		Label(f[r, 0], comp; rotation = π / 2, tellheight = false)
-		for (c, v) in enumerate(vars)
-			ax = Axis(f[r, c]; title = r == 1 ? v : "")
-			hideydecorations!(ax)
-			for (α, color) in zip(alphas, (:blue, :black, :red))
-				w, k = importance_weights((α - 1) .* lr)
-				d = kde(post[:, v]; weights = Weights(w))
-				lines!(ax, d.x, d.density; color, label = "α = $α" * (α == 1 ? "" : ", k = $(round(k; digits = 2))"))
-			end
-			xlims === nothing || xlims!(ax, xlims[c]...)
-			r == 1 && c == 1 && axislegend(ax; position = :rt, labelsize = 10)
-		end
-	end
-	f
-end;
-
 # ╔═╡ 7977f43e-c729-474e-b35c-a4a994ead3ac
 md"
 ### A classical estimate
@@ -185,8 +151,6 @@ With the pooled calibration data the specificity is much better determined, and 
 # ╟─d7b7e5b6-da47-4602-85ee-3bf3b014ee34
 # ╠═b6bb9c1b-6bd1-4221-b7a0-4b5e49e282db
 # ╟─084bd5ce-77d9-46c2-bf01-a1aa275f861f
-# ╠═35a826fb-65e6-4660-9987-0b2316fdada2
-# ╠═5a58affc-b1f4-4bb0-8e56-ff6dc1542c1b
 # ╟─7977f43e-c729-474e-b35c-a4a994ead3ac
 # ╠═f2d04144-3092-483c-bf93-7ceacd691b77
 # ╟─b299876d-ce2b-47fa-a286-5ed76f5aec11

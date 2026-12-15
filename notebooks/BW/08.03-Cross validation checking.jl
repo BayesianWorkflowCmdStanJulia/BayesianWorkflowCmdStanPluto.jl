@@ -123,18 +123,6 @@ begin
 	DataFrame([(model = c.label, elpd_loo = c.elpd_loo, pareto_k = c.pareto_k) for c in checks])
 end
 
-# ╔═╡ ce07fba2-b9a3-4d04-bc9b-3029184d256c
-function pit_ecdf!(ax, pit; difference = false, prob = 0.95)
-	z, lo, hi = pit_ecdf_band(length(pit); prob)
-	F = [mean(pit .<= zi) for zi in z]
-	off = difference ? z : zero(z)
-	band!(ax, z, lo .- off, hi .- off; color = (:grey, 0.3))
-	difference ? hlines!(ax, [0]; color = :black, linestyle = :dash) :
-		lines!(ax, [0, 1], [0, 1]; color = :black, linestyle = :dash)
-	lines!(ax, z, F .- off; color = all(lo .<= F .<= hi) ? :blue : :red, linewidth = 2)
-	all(lo .<= F .<= hi)
-end;
-
 # ╔═╡ ba2af2b2-5b34-41f9-af36-a3014e93da37
 let
 	f = Figure(; size = (1000, 750))
@@ -164,6 +152,5 @@ For the beta-binomial model, the posterior PIT values pile up around 0.5 (the EC
 # ╟─5c35baeb-662e-410f-9bc4-b2e31da734d8
 # ╠═d4133705-6bae-4372-9b30-6c2b822ecde5
 # ╠═705433ed-607c-42ea-849e-b858c0751ac6
-# ╠═ce07fba2-b9a3-4d04-bc9b-3029184d256c
 # ╠═ba2af2b2-5b34-41f9-af36-a3014e93da37
 # ╟─32de9694-aaa4-4f46-a624-7ec65ca5ca23

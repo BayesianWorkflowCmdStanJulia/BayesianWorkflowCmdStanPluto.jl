@@ -203,18 +203,6 @@ md"
 The PIT of observation ``i`` is the share of replications at most ``y_i``. If the predictive distributions are calibrated, the PIT values are close to uniform. The grey area is a simultaneous 95% band for the ECDF of uniform values (Säilynoja, Bürkner and Vehtari 2022); the book shows the POT-uniformity test (Tesso and Vehtari 2026) instead, which is not implemented here. The line is blue when it stays inside the band.
 "
 
-# ╔═╡ 0b417983-d985-4e6c-baea-f691c7a7b915
-function pit_ecdf!(ax, pit; difference = false, prob = 0.95)
-	z, lo, hi = pit_ecdf_band(length(pit); prob)
-	F = [mean(pit .<= zi) for zi in z]
-	off = difference ? z : zero(z)
-	band!(ax, z, lo .- off, hi .- off; color = (:grey, 0.3))
-	difference ? hlines!(ax, [0]; color = :black, linestyle = :dash) :
-		lines!(ax, [0, 1], [0, 1]; color = :black, linestyle = :dash)
-	lines!(ax, z, F .- off; color = all(lo .<= F .<= hi) ? :blue : :red, linewidth = 2)
-	all(lo .<= F .<= hi)
-end;
-
 # ╔═╡ d51d368b-09a6-4af4-93e6-f58dda90b041
 begin
 	pit_post = [mean(yrep_k[:, i] .<= temp[i]) for i in 1:n_k]
@@ -360,7 +348,6 @@ None of the checks finds the largest estimate (28 in school A) surprising. The p
 # ╠═c528d0c2-88b5-4431-93ef-215d32487a75
 # ╠═3c038bb3-117e-46b3-89a7-51e38e95da6b
 # ╟─d7e6f520-f84c-473c-b361-194603714005
-# ╠═0b417983-d985-4e6c-baea-f691c7a7b915
 # ╠═d51d368b-09a6-4af4-93e6-f58dda90b041
 # ╠═a88577fd-3dda-4a65-af70-ad0adaca1fbe
 # ╠═bffaa4f2-530e-4d3e-84d4-f4926cbbc973

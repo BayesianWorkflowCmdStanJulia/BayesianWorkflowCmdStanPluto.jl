@@ -36,19 +36,6 @@ md"""
 Section 19.5 of the book: multilevel regression and poststratification (MRP) to adjust for differences between the sample and the population of Santa Clara County, with prevalence varying by sex, ethnicity, age and zip code. The individual data are not available, so, as in the book, the model is fitted to simulated data to check that it runs.
 """
 
-# ╔═╡ da1d7b39-f86e-40d1-ba49-fd18067d6e4d
-# shortest posterior interval (Liu, Gelman and Zheng 2015), optionally including bounds of the parameter space
-function spin(x; lower = nothing, upper = nothing, conf = 0.95)
-	x = sort(vec(x))
-	lower === nothing || (x = [lower; x])
-	upper === nothing || (x = [x; upper])
-	n = length(x)
-	gap = round(Int, conf * n)
-	width = x[(gap + 1):n] .- x[1:(n - gap)]
-	i = argmin(width)
-	(x[i], x[i + gap])
-end;
-
 # ╔═╡ 97886b35-37ff-4640-be2c-67db2b9d9841
 md"
 ``\pi_i = \text{logit}^{-1}(\beta_1 + \beta_2\, \text{male}_i + \beta_3\, x^{\text{zip}}_{\text{zip}[i]} + \alpha^{\text{eth}}_{\text{eth}[i]} + \alpha^{\text{age}}_{\text{age}[i]} + \alpha^{\text{zip}}_{\text{zip}[i]})``, with ``\text{normal}^+(0, 0.5)`` priors on the scales of the varying intercepts, a unit logistic prior on the centered intercept, ``\beta_2 \sim \text{normal}(0, 0.5)`` and ``\beta_3 \sim \text{normal}(0, 0.5 / s_{\text{zip}})``, and the hierarchical specificity and sensitivity model with ``\tau = 0.3``. The population prevalence is ``p_{\text{avg}} = \sum_j N_j \pi_j / \sum_j N_j`` over the ``2 \times 4 \times 4 \times 58`` poststratification cells.
@@ -195,7 +182,6 @@ The model runs and gives sensible results for the fake data: as the positive tes
 # ╟─47cb662d-022a-4fbc-ab3a-879b2d8b13c3
 # ╠═cb091651-6db8-4ef0-91df-111bef75f4b2
 # ╟─f840f77d-a4c0-4eed-aa26-677cbcb54608
-# ╠═da1d7b39-f86e-40d1-ba49-fd18067d6e4d
 # ╟─97886b35-37ff-4640-be2c-67db2b9d9841
 # ╠═2d3332ab-70c4-44a4-9edf-b6be7a10f37a
 # ╟─e696cf42-3a51-457d-918b-42c70960d1e5

@@ -233,34 +233,6 @@ end;
 
 # ╔═╡ 7aba0e8a-9d21-412d-bd5e-3ca4ff2396c7
 begin
-	# isotonic regression by pool-adjacent-violators, for y sorted by the predictions
-	function pav(y)
-		v, wt = Float64[], Int[]
-		for yi in y
-			push!(v, yi); push!(wt, 1)
-			while length(v) > 1 && v[end - 1] > v[end]
-				w = wt[end - 1] + wt[end]
-				v[end - 1] = (v[end - 1] * wt[end - 1] + v[end] * wt[end]) / w
-				wt[end - 1] = w
-				pop!(v); pop!(wt)
-			end
-		end
-		reduce(vcat, fill.(v, wt))
-	end
-	# CORP reliability diagram (Dimitriadis, Gneiting and Jordan 2021): the PAV-recalibrated
-	# probabilities (red) and a 90% consistency band from resampling under calibration (blue)
-	function reliability_diagram!(ax, p, y; nsim = 1000, rng = Xoshiro(1))
-		o = sortperm(p)
-		ps, ys = p[o], y[o]
-		cal = pav(ys)
-		sims = reduce(hcat, [pav(rand(rng, length(ps)) .< ps) for _ in 1:nsim])
-		band!(ax, ps, [quantile(r, 0.05) for r in eachrow(sims)], [quantile(r, 0.95) for r in eachrow(sims)]; color = (:steelblue, 0.4))
-		lines!(ax, [0, 1], [0, 1]; color = :grey)
-		stairs!(ax, ps, cal; color = :red, step = :post)
-		hist!(ax, ps; bins = 0:0.02:1, normalization = :probability, scale_to = 0.15, offset = -0.2, color = :grey)
-		limits!(ax, -0.02, 1.02, -0.22, 1.02)
-		ax
-	end
 	# LOO predictive probability of y > th
 	loo_prob(post, w, th, n) = min.(vec(sum(w .* (draws_of(post, "y_rep", n) .> th); dims = 1)), 1)
 end;

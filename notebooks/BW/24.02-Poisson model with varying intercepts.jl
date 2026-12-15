@@ -199,10 +199,6 @@ begin
 		end
 		(elpds = elpds, dropped_draws = sum(last.(res)))
 	end
-	# randomized PIT values of discrete observations, with weights (one column per observation)
-	function pit_discrete(yrep, y, W; rng = Xoshiro(1))
-		[sum(W[:, i] .* (yrep[:, i] .< y[i])) + rand(rng) * sum(W[:, i] .* (yrep[:, i] .== y[i])) for i in eachindex(y)]
-	end
 	function pit_ecdf!(ax, pit)
 		z, lo, hi = pit_ecdf_band(length(pit))
 		band!(ax, z, lo .- z, hi .- z; color = (:steelblue, 0.25))
@@ -219,23 +215,6 @@ begin
 		d = kde(Float64.(y); boundary = (0, 450))
 		lines!(ax, d.x, d.density; color = :darkblue, linewidth = 2)
 		xlims!(ax, 0, 400)
-		ax
-	end
-	# discrete rootogram: frequencies of each count in the replicates (mean and 95% interval) and in the data
-	function rootogram!(ax, yrep, y; maxy = 400)
-		vals = 0:maxy
-		F = zeros(size(yrep, 1), length(vals))
-		for s in axes(yrep, 1), v in yrep[s, :]
-			v <= maxy && (F[s, v + 1] += 1)
-		end
-		obs = [count(==(v), y) for v in vals]
-		lo = [quantile(c, 0.025) for c in eachcol(F)]
-		hi = [quantile(c, 0.975) for c in eachcol(F)]
-		inside = lo .<= obs .<= hi
-		rangebars!(ax, vals, lo, hi; color = (:steelblue, 0.5))
-		scatter!(ax, vals, vec(mean(F; dims = 1)); color = :steelblue, markersize = 4)
-		keep = obs .> 0
-		scatter!(ax, vals[keep], obs[keep]; color = ifelse.(inside[keep], :black, :red), markersize = 6)
 		ax
 	end
 	# observations and 50% and 90% posterior predictive intervals, square root scale
@@ -262,34 +241,6 @@ end;
 
 # ╔═╡ f724776f-9f4b-4f77-8747-43c89990b888
 begin
-	# isotonic regression by pool-adjacent-violators, for y sorted by the predictions
-	function pav(y)
-		v, wt = Float64[], Int[]
-		for yi in y
-			push!(v, yi); push!(wt, 1)
-			while length(v) > 1 && v[end - 1] > v[end]
-				w = wt[end - 1] + wt[end]
-				v[end - 1] = (v[end - 1] * wt[end - 1] + v[end] * wt[end]) / w
-				wt[end - 1] = w
-				pop!(v); pop!(wt)
-			end
-		end
-		reduce(vcat, fill.(v, wt))
-	end
-	# CORP reliability diagram (Dimitriadis, Gneiting and Jordan 2021): the PAV-recalibrated
-	# probabilities (red) and a 90% consistency band from resampling under calibration (blue)
-	function reliability_diagram!(ax, p, y; nsim = 1000, rng = Xoshiro(1))
-		o = sortperm(p)
-		ps, ys = p[o], y[o]
-		cal = pav(ys)
-		sims = reduce(hcat, [pav(rand(rng, length(ps)) .< ps) for _ in 1:nsim])
-		band!(ax, ps, [quantile(r, 0.05) for r in eachrow(sims)], [quantile(r, 0.95) for r in eachrow(sims)]; color = (:steelblue, 0.4))
-		lines!(ax, [0, 1], [0, 1]; color = :grey)
-		stairs!(ax, ps, cal; color = :red, step = :post)
-		hist!(ax, ps; bins = 0:0.02:1, normalization = :probability, scale_to = 0.15, offset = -0.2, color = :grey)
-		limits!(ax, -0.02, 1.02, -0.22, 1.02)
-		ax
-	end
 	# LOO predictive probability of y > th
 	loo_prob(post, w, th, n) = min.(vec(sum(w .* (draws_of(post, "y_rep", n) .> th); dims = 1)), 1)
 end;

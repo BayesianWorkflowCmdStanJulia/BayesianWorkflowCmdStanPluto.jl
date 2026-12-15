@@ -36,40 +36,6 @@ md"""
 Section 19.3 of the book: the 13 specificity and 3 sensitivity studies may have different specificities and sensitivities, so they get a hierarchical model on the logit scale (Figure 19.3), first with weak ``\text{normal}^+(0, 1)`` and then with stronger ``\text{normal}^+(0, 0.3)`` priors on the scales; and the power-scaling sensitivity of the weak-prior model (Figure 19.4).
 """
 
-# ╔═╡ 299067e9-6d1d-4e38-82ef-8a400f705c70
-# shortest posterior interval (Liu, Gelman and Zheng 2015), optionally including bounds of the parameter space
-function spin(x; lower = nothing, upper = nothing, conf = 0.95)
-	x = sort(vec(x))
-	lower === nothing || (x = [lower; x])
-	upper === nothing || (x = [x; upper])
-	n = length(x)
-	gap = round(Int, conf * n)
-	width = x[(gap + 1):n] .- x[1:(n - gap)]
-	i = argmin(width)
-	(x[i], x[i + gap])
-end;
-
-# ╔═╡ 2ebb6c35-7ac2-4855-b5fe-d25710901b2b
-# posterior densities when the prior (top row) or the likelihood (bottom row) is power scaled by α
-function powerscale_dens(post, vars; alphas = (0.5, 1.0, 2.0), xlims = nothing)
-	f = Figure(; size = (1000, 480))
-	for (r, (comp, lr)) in enumerate([("Prior power-scaling", post.lprior), ("Likelihood power-scaling", post.log_lik)])
-		Label(f[r, 0], comp; rotation = π / 2, tellheight = false)
-		for (c, v) in enumerate(vars)
-			ax = Axis(f[r, c]; title = r == 1 ? v : "")
-			hideydecorations!(ax)
-			for (α, color) in zip(alphas, (:blue, :black, :red))
-				w, k = importance_weights((α - 1) .* lr)
-				d = kde(post[:, v]; weights = Weights(w))
-				lines!(ax, d.x, d.density; color, label = "α = $α" * (α == 1 ? "" : ", k = $(round(k; digits = 2))"))
-			end
-			xlims === nothing || xlims!(ax, xlims[c]...)
-			r == 1 && c == 1 && axislegend(ax; position = :rt, labelsize = 10)
-		end
-	end
-	f
-end;
-
 # ╔═╡ 10d66f4f-9680-4760-a536-c45a692dd0c3
 md"
 ``\text{logit}(\gamma_j) \sim \text{normal}(\mu_\gamma, \sigma_\gamma)`` and ``\text{logit}(\delta_j) \sim \text{normal}(\mu_\delta, \sigma_\delta)``, where study 1 is the prevalence study itself (no calibration data, ``y = n = 0``), with ``\mu \sim \text{normal}(4, 2)`` and ``\sigma \sim \text{normal}^+(0, \tau)``.
@@ -197,8 +163,6 @@ md"
 # ╟─e528d66a-7eef-412b-b3d4-2991bf03efa3
 # ╠═d23740aa-5d12-43fa-add2-d46d4e8d4448
 # ╟─b441b62a-228c-46a5-b49d-f37fcc07689d
-# ╠═299067e9-6d1d-4e38-82ef-8a400f705c70
-# ╠═2ebb6c35-7ac2-4855-b5fe-d25710901b2b
 # ╟─10d66f4f-9680-4760-a536-c45a692dd0c3
 # ╠═1505b608-1837-4800-8934-5a13685369cd
 # ╠═c22aed51-4d26-438b-bd13-e6d5c54e4e50

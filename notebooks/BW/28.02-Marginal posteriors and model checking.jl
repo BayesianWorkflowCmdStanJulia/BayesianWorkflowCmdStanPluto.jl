@@ -176,18 +176,6 @@ Figure 28.5: posterior draws of the coefficients of mother's and father's educat
 # ╔═╡ c8985322-4a6c-49db-bc19-d21a37b5dd07
 md" ### 28.4 Model checking."
 
-# ╔═╡ 573c7883-9c69-4f99-89df-82223fb8a893
-function pit_ecdf!(ax, pit; difference = false, prob = 0.95)
-	z, lo, hi = pit_ecdf_band(length(pit); prob)
-	F = [mean(pit .<= zi) for zi in z]
-	off = difference ? z : zero(z)
-	band!(ax, z, lo .- off, hi .- off; color = (:grey, 0.3))
-	difference ? hlines!(ax, [0]; color = :black, linestyle = :dash) :
-		lines!(ax, [0, 1], [0, 1]; color = :black, linestyle = :dash)
-	lines!(ax, z, F .- off; color = all(lo .<= F .<= hi) ? :blue : :red, linewidth = 2)
-	all(lo .<= F .<= hi)
-end;
-
 # ╔═╡ 292cc181-008a-4ecf-b320-d6e58cbaa8e5
 begin
 	yrep_m = let rng = Xoshiro(1)
@@ -239,7 +227,6 @@ Figure 28.6: (a) draws from the posterior predictive distribution can exceed the
 # ╠═9fc6a163-5303-4846-8485-185ce63ff141
 # ╟─ca0f494a-1228-40be-ade1-2988b937a989
 # ╟─c8985322-4a6c-49db-bc19-d21a37b5dd07
-# ╠═573c7883-9c69-4f99-89df-82223fb8a893
 # ╠═292cc181-008a-4ecf-b320-d6e58cbaa8e5
 # ╠═17485cf1-fcef-489d-89eb-e55254ee5ed7
 # ╟─c644712b-8c3a-48d8-9e79-30ad28a88662
