@@ -46,7 +46,7 @@ jobs:
       BWP_NTASKS: ${{ matrix.chapters.ntasks || '2' }}
       BWP_TIMEOUT: '3600'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # CmdStan, as in CmdStan.jl's CI: built from the release tarball once per OS and version, then cached.
       - name: Restore CmdStan
