@@ -83,7 +83,7 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" ~/.julia/dev/BayesianWorkflowCmdStanPluto
           ln -s ~/.julia/dev/BayesianWorkflowCmdStanPlutoSupport "$GITHUB_WORKSPACE/../BayesianWorkflowCmdStanPlutoSupport"
 
-      - uses: julia-actions/setup-julia@v2
+      - uses: julia-actions/setup-julia@v3
         with:
           version: ${{ matrix.version }}
       - uses: julia-actions/cache@v2
