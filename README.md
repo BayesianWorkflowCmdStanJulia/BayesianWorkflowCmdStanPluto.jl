@@ -17,10 +17,11 @@ The notebooks need:
 * Julia 1.11 or later.
 * A CmdStan installation (≥ 2.40). Point CmdStan.jl to it with `ENV["CMDSTAN"]` (or `ENV["JULIA_CMDSTAN_HOME"]`), e.g. in `~/.julia/config/startup.jl`; see the CmdStan.jl README for details.
 
-1. Clone this project and BayesianWorkflowCmdStanPlutoSupport.jl into `~/.julia/dev` and install the dependencies. `Project.toml` finds the support package next to this project (through `[sources]`), so use these folder names:
+1. Clone this project, BayesianWorkflowCmdStanPlutoSupport.jl and BayesianWorkflow.jl into `~/.julia/dev` and install the dependencies. `Project.toml` finds the support package next to this project, and the support package finds BayesianWorkflow.jl next to itself (both through `[sources]`, until the packages are registered), so use these folder names:
 
 ```
 $ cd ~/.julia/dev
+$ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl.git BayesianWorkflow
 $ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl.git BayesianWorkflowCmdStanPlutoSupport
 $ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl.git BayesianWorkflowCmdStanPluto
 $ cd BayesianWorkflowCmdStanPluto
