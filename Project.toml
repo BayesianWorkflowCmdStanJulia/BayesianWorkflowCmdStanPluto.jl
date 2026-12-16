@@ -1,5 +1,5 @@
 name = "BayesianWorkflowCmdStanPluto"
-authors = "Rob J Goedman (@goedman)"
+authors = ["Rob J Goedman (@goedman)"]
 
 [deps]
 BayesianWorkflowCmdStanPlutoSupport = "c74c656e-68d2-4dc9-aa87-3a44e1ce6f05"
