@@ -78,7 +78,7 @@ jobs:
           mkdir -p ~/.julia/dev
           ln -s "$GITHUB_WORKSPACE" ~/.julia/dev/BayesianWorkflowCmdStanPluto
 
-      - uses: julia-actions/setup-julia@v2
+      - uses: julia-actions/setup-julia@v3
         with:
           version: ${{ matrix.version }}
       - uses: julia-actions/cache@v2
