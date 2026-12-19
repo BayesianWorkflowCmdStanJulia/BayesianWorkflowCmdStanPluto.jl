@@ -1,12 +1,12 @@
 # BayesianWorkflowCmdStanPluto.jl
 
-[![CI](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl/actions/workflows/CI.yml)
+[![Notebooks](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl/actions/workflows/Notebooks.yml/badge.svg)](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl/actions/workflows/Notebooks.yml)
 
 ## Purpose
 
 BayesianWorkflowCmdStanPluto is a Julia project that uses Pluto notebooks to work through the steps of a Bayesian workflow: building a model, checking priors by simulation, fitting, checking the computation, checking the model against the data, and comparing and expanding models.
 
-The notebooks use Stan (the `cmdstan` executable) as the underlying mcmc implementation, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7. Support functions and datasets come from [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl). Each notebook loads both (`using CmdStan` and `using BayesianWorkflowCmdStanPlutoSupport`); the support package re-exports [BayesianWorkflow.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl), which has the datasets and the functions on CmdStan.jl results (`posterior_df`, `fit_summary`, …), and adds `sbc_run`. Plots use (Cairo)Makie.jl; model comparison (PSIS-LOO and WAIC) uses PSIS.jl.
+The notebooks use Stan (the `cmdstan` executable) as the underlying mcmc implementation, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7. Support functions and datasets come from [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl). Each notebook loads it with one `using` line: the support package re-exports CmdStan.jl and [BayesianWorkflow.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl), which has the datasets and the functions on CmdStan.jl results (`posterior_df`, `fit_summary`, …), and adds `sbc_run`. Plots use (Cairo)Makie.jl; model comparison (PSIS-LOO and WAIC) uses PSIS.jl.
 
 The overview of all Bayesian Workflow projects is in [BayesianWorkflow.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl).
 
@@ -199,13 +199,11 @@ Any feedback is appreciated. Please open an issue if you have questions or sugge
 
 ## Testing
 
-`test/runtests.jl` runs every notebook, each in its own Julia process, and records one test per notebook:
+`test/runtests.jl` runs the notebooks and checks that every cell runs. How to use it, with examples of the `BWP_...` variables that select notebooks and control the run, is described in [Testing the notebooks](https://bayesianworkflowcmdstanjulia.github.io/BayesianWorkflow.jl/dev/testing/) in the BayesianWorkflow.jl documentation.
 
-```
-$ julia --project=. test/runtests.jl
-```
+## License
 
-`BWP_NOTEBOOKS` (run only notebooks whose path matches this regular expression, e.g. `BW/25.0` or `BW/1[0-2]`), `BWP_NTASKS` (notebooks run at once, default 4) and `BWP_TIMEOUT` (seconds per notebook, default 1200) control the run. The test checks that every cell runs; it does not check plots or interactive behaviour. On GitHub, CI runs all notebooks in 11 parallel chapter groups, with CmdStan 2.40.0 built and cached as in CmdStan.jl's CI.
+The code in this project is released under the [MIT License](LICENSE.md). The datasets come with BayesianWorkflow.jl and remain under the terms of their original sources.
 
 ## Acknowledgements
 

@@ -1,0 +1,95 @@
+name: Notebooks
+
+# Runs every Pluto notebook top to bottom (test/runtests.jl), weekly and on demand.
+on:
+  schedule:
+    - cron: '0 5 * * 1'   # Mondays 05:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  notebooks:
+    # The notebooks are split over parallel jobs, balanced by run time: chapter 26 alone takes
+    # about an hour and a half on the runner.
+    name: Chapters ${{ matrix.group.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+          - '1'
+        cmdstan:
+          - '2.40.0'
+        group:
+          - { name: '00-12', notebooks: 'BW/00,BW/01,BW/02,BW/03,BW/04,BW/05,BW/06,BW/07,BW/08,BW/09,BW/10,BW/11,BW/12' }
+          - { name: '13-19', notebooks: 'BW/13,BW/14,BW/15,BW/16,BW/17,BW/18,BW/19' }
+          - { name: '20-23, 30-31', notebooks: 'BW/20,BW/21,BW/22,BW/23,BW/30,BW/31' }
+          - { name: '24-25', notebooks: 'BW/24,BW/25', ntasks: '1' }   # compiling roaches.stan twice at once crashed g++
+          - { name: '26', notebooks: 'BW/26' }
+          - { name: '27-29', notebooks: 'BW/27,BW/28,BW/29' }
+    env:
+      CMDSTAN: ${{ github.workspace }}/.cmdstan/cmdstan-${{ matrix.cmdstan }}
+      # test/runtests.jl writes one log per notebook under mktempdir()
+      # (not a hidden folder: upload-artifact skips those)
+      TMPDIR: ${{ github.workspace }}/nblogs
+      BWP_NOTEBOOKS: ${{ matrix.group.notebooks }}
+      BWP_NTASKS: ${{ matrix.group.ntasks || '2' }}
+      BWP_TIMEOUT: '3600'
+    steps:
+      - uses: actions/checkout@v7
+
+      # CmdStan, as in CmdStan.jl's CI: built from the release tarball once per OS and version, then cached.
+      - name: Restore CmdStan
+        id: cache-cmdstan
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.CMDSTAN }}
+          key: cmdstan-${{ matrix.cmdstan }}-${{ runner.os }}-${{ runner.arch }}-v1
+      - name: Build CmdStan
+        if: steps.cache-cmdstan.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          mkdir -p .cmdstan && cd .cmdstan
+          curl -fsSL "https://github.com/stan-dev/cmdstan/releases/download/v${{ matrix.cmdstan }}/cmdstan-${{ matrix.cmdstan }}.tar.gz" | tar xz
+          cd "cmdstan-${{ matrix.cmdstan }}"
+          make -j4 build
+      # Saved right after the build, so a failing notebook run does not lose it.
+      - name: Save CmdStan
+        if: steps.cache-cmdstan.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.CMDSTAN }}
+          key: ${{ steps.cache-cmdstan.outputs.cache-primary-key }}
+
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ matrix.version }}
+      # One cache for all jobs: they install the same project.
+      - uses: julia-actions/cache@v3
+        with:
+          include-matrix: false
+      # The notebooks activate ~/.julia/dev/BayesianWorkflowCmdStanPluto.
+      - name: Link the checkout where the notebooks look for it
+        run: |
+          mkdir -p ~/.julia/dev
+          ln -sfn "$GITHUB_WORKSPACE" ~/.julia/dev/BayesianWorkflowCmdStanPluto
+      - name: Instantiate the project
+        run: |
+          mkdir -p "$TMPDIR"
+          julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile(); Pkg.status()'
+      - name: Run the notebooks
+        # g++ can run out of stack on Stan's deeply nested templates (internal compiler error)
+        run: |
+          ulimit -s unlimited
+          julia --project=. test/runtests.jl
+      - name: Upload the notebook logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: notebook-logs-${{ matrix.group.name }}
+          path: ${{ env.TMPDIR }}/**/*.log
+          retention-days: 14
