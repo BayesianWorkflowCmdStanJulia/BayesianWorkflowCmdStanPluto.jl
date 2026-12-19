@@ -7,6 +7,5 @@
 
 ### Cloning the repository
 
-See "Usage" in README.md: clone this project and BayesianWorkflowCmdStanPlutoSupport.jl side by side
-in `~/.julia/dev` (Project.toml finds the support package there), instantiate, and start Pluto
-from the `notebooks` folder.
+See "Usage" in README.md: clone this project in `~/.julia/dev`, instantiate (the support
+package comes from the registry), and start Pluto from the `notebooks` folder.

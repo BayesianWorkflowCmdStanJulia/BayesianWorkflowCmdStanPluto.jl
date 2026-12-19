@@ -71,17 +71,12 @@ jobs:
           path: ${{ env.CMDSTAN }}
           key: ${{ steps.cache-cmdstan.outputs.cache-primary-key }}
 
-      # The notebooks activate ~/.julia/dev/BayesianWorkflowCmdStanPluto. Project.toml finds the
-      # support package at ../BayesianWorkflowCmdStanPlutoSupport, and the support package finds
-      # BayesianWorkflow.jl at ../BayesianWorkflow: make these paths exist.
-      - name: Support package and notebook paths
+      # The notebooks activate ~/.julia/dev/BayesianWorkflowCmdStanPluto: make this path exist.
+      - name: Notebook path
         shell: bash
         run: |
           mkdir -p ~/.julia/dev
-          git clone --depth 1 https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl ~/.julia/dev/BayesianWorkflowCmdStanPlutoSupport
-          git clone --depth 1 https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl ~/.julia/dev/BayesianWorkflow
           ln -s "$GITHUB_WORKSPACE" ~/.julia/dev/BayesianWorkflowCmdStanPluto
-          ln -s ~/.julia/dev/BayesianWorkflowCmdStanPlutoSupport "$GITHUB_WORKSPACE/../BayesianWorkflowCmdStanPlutoSupport"
 
       - uses: julia-actions/setup-julia@v2
         with:

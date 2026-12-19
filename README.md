@@ -6,7 +6,7 @@
 
 BayesianWorkflowCmdStanPluto is a Julia project that uses Pluto notebooks to work through the steps of a Bayesian workflow: building a model, checking priors by simulation, fitting, checking the computation, checking the model against the data, and comparing and expanding models.
 
-The notebooks use Stan (the `cmdstan` executable) as the underlying mcmc implementation, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7. Support functions and datasets come from [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl). Each notebook loads both (`using CmdStan` and `using BayesianWorkflowCmdStanPlutoSupport`); the support functions on CmdStan.jl results (`posterior_df`, `fit_summary`, `sbc_run`, …) are in the support package's `CmdStanExt` extension, which loads with CmdStan.jl. Plots use (Cairo)Makie.jl; model comparison (PSIS-LOO and WAIC) uses PSIS.jl.
+The notebooks use Stan (the `cmdstan` executable) as the underlying mcmc implementation, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7. Support functions and datasets come from [BayesianWorkflowCmdStanPlutoSupport.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl). Each notebook loads both (`using CmdStan` and `using BayesianWorkflowCmdStanPlutoSupport`); the support package re-exports [BayesianWorkflow.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl), which has the datasets and the functions on CmdStan.jl results (`posterior_df`, `fit_summary`, …), and adds `sbc_run`. Plots use (Cairo)Makie.jl; model comparison (PSIS-LOO and WAIC) uses PSIS.jl.
 
 The overview of all Bayesian Workflow projects is in [BayesianWorkflow.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl).
 
@@ -17,16 +17,16 @@ The notebooks need:
 * Julia 1.11 or later.
 * A CmdStan installation (≥ 2.40). Point CmdStan.jl to it with `ENV["CMDSTAN"]` (or `ENV["JULIA_CMDSTAN_HOME"]`), e.g. in `~/.julia/config/startup.jl`; see the CmdStan.jl README for details.
 
-1. Clone this project, BayesianWorkflowCmdStanPlutoSupport.jl and BayesianWorkflow.jl into `~/.julia/dev` and install the dependencies. `Project.toml` finds the support package next to this project, and the support package finds BayesianWorkflow.jl next to itself (both through `[sources]`, until the packages are registered), so use these folder names:
+1. Clone this project into `~/.julia/dev`, with this folder name (the notebooks activate the environment at that path), and install the dependencies. The support package and BayesianWorkflow.jl come from the registry:
 
 ```
 $ cd ~/.julia/dev
-$ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl.git BayesianWorkflow
-$ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPlutoSupport.jl.git BayesianWorkflowCmdStanPlutoSupport
 $ git clone https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflowCmdStanPluto.jl.git BayesianWorkflowCmdStanPluto
 $ cd BayesianWorkflowCmdStanPluto
 $ julia --project=. -e 'using Pkg; Pkg.instantiate()'
 ```
+
+To change the support package as well, clone it and run `Pkg.develop(path = "../BayesianWorkflowCmdStanPlutoSupport")` in this project's environment.
 
 2. Start a Pluto notebook server from an environment that includes `Pluto`:
 
