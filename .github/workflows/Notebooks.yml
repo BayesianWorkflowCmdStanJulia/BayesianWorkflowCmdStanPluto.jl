@@ -41,6 +41,9 @@ jobs:
       BWP_TIMEOUT: '3600'
     steps:
       - uses: actions/checkout@v7
+      # Before the first use of Julia: without TMPDIR, Pkg can't update the registry
+      - name: Create the log folder
+        run: mkdir -p "$TMPDIR"
 
       # CmdStan, as in CmdStan.jl's CI: built from the release tarball once per OS and version, then cached.
       - name: Restore CmdStan
@@ -79,7 +82,6 @@ jobs:
           ln -sfn "$GITHUB_WORKSPACE" ~/.julia/dev/BayesianWorkflowCmdStanPluto
       - name: Instantiate the project
         run: |
-          mkdir -p "$TMPDIR"
           julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile(); Pkg.status()'
       - name: Run the notebooks
         # g++ can run out of stack on Stan's deeply nested templates (internal compiler error)
