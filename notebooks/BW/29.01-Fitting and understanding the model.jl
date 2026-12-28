@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v1.1.0
+# v1.1.2
 
 using Markdown
 using InteractiveUtils
@@ -19,6 +19,9 @@ begin
 	using BayesianWorkflowCmdStanPlutoSupport
 end
 
+# ╔═╡ a03fb2e5-facc-4642-9f28-68daa855381e
+using MixedModels
+
 # ╔═╡ ffb30851-95c8-445e-b3d8-40ef08f5c970
 md" ## Chapter 29.1-29.3 - Sampling problems with latent variables, no vehicles in the park: fitting and understanding the model."
 
@@ -32,9 +35,6 @@ notebook_layout()
 md"""
 51,953 yes/no answers of 2409 respondents to 27 questions on whether a vehicle violates the rule "No vehicles in the park". A logistic item-response model with varying intercepts for respondents and items, first fitted with marginal maximum likelihood (MixedModels.jl, as lme4 in the book).
 """
-
-# ╔═╡ a03fb2e5-facc-4642-9f28-68daa855381e
-using MixedModels
 
 # ╔═╡ 633f10e5-c530-4be6-ac76-a2d77118b7b2
 begin
