@@ -38,7 +38,8 @@ jobs:
       TMPDIR: ${{ github.workspace }}/nblogs
       BWP_NOTEBOOKS: ${{ matrix.group.notebooks }}
       BWP_NTASKS: ${{ matrix.group.ntasks || '2' }}
-      BWP_TIMEOUT: '3600'
+      # Seconds per notebook: 26.01 takes 45 to 60 minutes, depending on the runner
+      BWP_TIMEOUT: '5400'
     steps:
       - uses: actions/checkout@v7
       # Before the first use of Julia: without TMPDIR, Pkg can't update the registry
