@@ -16,7 +16,7 @@ begin
 	using CairoMakie
 
 	# CmdStan.jl, support functions and data
-	using BayesianWorkflowCmdStanPlutoSupport
+	using BayesianWorkflow, CmdStan
 end
 
 # ╔═╡ dad7d682-38b8-422c-845f-e677015bcb3b
@@ -30,7 +30,7 @@ notebook_layout()
 
 # ╔═╡ 2344fc26-74c8-4656-a3e0-79873eaa5dc4
 md"""
-Figure 14.1 of the book (`misc/chapter_14/section_14_01/sbc_workflow.R`), and the SBC procedure of Section 14.1 for a simple normal model: draw parameters from the prior, simulate data, fit, and rank each true value among the posterior draws. The SBC helpers (`sbc_run`, `sbc_rank`, `sbc_gamma`, `sbc_plot`) are in the support package.
+Figure 14.1 of the book (`misc/chapter_14/section_14_01/sbc_workflow.R`), and the SBC procedure of Section 14.1 for a simple normal model: draw parameters from the prior, simulate data, fit, and rank each true value among the posterior draws. The SBC helpers (`sbc_run`, `sbc_rank`, `sbc_gamma`, `sbc_plot`) are in BayesianWorkflow.jl.
 """
 
 # ╔═╡ 6af30fbc-25a7-4330-9e81-dfecfbb07904

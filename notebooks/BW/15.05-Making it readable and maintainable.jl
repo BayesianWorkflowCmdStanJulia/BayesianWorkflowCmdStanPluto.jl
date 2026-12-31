@@ -16,7 +16,7 @@ begin
 	using CairoMakie
 
 	# CmdStan.jl, support functions and data
-	using BayesianWorkflowCmdStanPlutoSupport
+	using BayesianWorkflow, CmdStan
 end
 
 # ╔═╡ 14a8fc04-5c31-41bd-a3b4-5dbdaeae765f
@@ -177,7 +177,7 @@ end
 
 # ╔═╡ e4c580bf-2c36-4191-8fd4-1be614efdb78
 md"
-The data were simulated with coefficients (0.3, 1.2, -0.5). Both models estimate the coefficient of ``x`` at about 1.0 and the second puts ``z`` at about -0.3: with 300 binary answers and a guessing floor, the coefficients are only roughly determined, and leaving out ``z`` changes little here. The support package of this project is the same idea on the Julia side: functions used in many notebooks are written and tested once.
+The data were simulated with coefficients (0.3, 1.2, -0.5). Both models estimate the coefficient of ``x`` at about 1.0 and the second puts ``z`` at about -0.3: with 300 binary answers and a guessing floor, the coefficients are only roughly determined, and leaving out ``z`` changes little here. BayesianWorkflow.jl, the package that the notebook projects share, is the same idea on the Julia side: functions used in many notebooks are written and tested once.
 "
 
 # ╔═╡ Cell order:

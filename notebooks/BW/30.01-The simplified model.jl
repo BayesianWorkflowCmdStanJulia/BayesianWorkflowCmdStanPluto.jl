@@ -16,7 +16,7 @@ begin
 	using CairoMakie
 
 	# CmdStan.jl, support functions and data
-	using BayesianWorkflowCmdStanPlutoSupport
+	using BayesianWorkflow, CmdStan
 end
 
 # ╔═╡ 3baefbce-ade1-44c4-8530-b01d603e7c31
@@ -192,7 +192,7 @@ generated quantities {
 
 # ╔═╡ 45929433-3392-4ab2-b5ee-05c935010bdd
 md"
-8 chains with 500 warmup and 500 sampling iterations, from Stan's default initial values (``\log k^{(0)} \sim \text{uniform}(-2, 2)``). Some chains take about an hour, so, as in the book's code (which saves this fit), the saved draws, per-chain median predictions and run times are read from the support package. Set `rerun_default_init = true` to run it again.
+8 chains with 500 warmup and 500 sampling iterations, from Stan's default initial values (``\log k^{(0)} \sim \text{uniform}(-2, 2)``). Some chains take about an hour, so, as in the book's code (which saves this fit), the saved draws, per-chain median predictions and run times are read from BayesianWorkflow.jl. Set `rerun_default_init = true` to run it again.
 "
 
 # ╔═╡ 2cb8a678-44f1-4a27-a846-646d7cdc1eff

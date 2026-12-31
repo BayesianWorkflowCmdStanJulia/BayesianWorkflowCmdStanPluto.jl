@@ -16,7 +16,7 @@ begin
 	using CairoMakie
 
 	# CmdStan.jl, support functions and data
-	using BayesianWorkflowCmdStanPlutoSupport
+	using BayesianWorkflow, CmdStan
 end
 
 # ╔═╡ 90aa85ee-524a-46eb-9749-8ad7bdb091d4
@@ -163,7 +163,7 @@ end)
 md"
 The self-contained script gives the same output in every clean session; the other one fails as soon as it is run outside the session it was written in, which is the best outcome: it would be worse if it silently picked up some other value of `threshold`.
 
-Pluto notebooks get much of this for free. A cell can only use variables defined in the notebook, deleting a cell removes its variables, and the notebook is rerun top to bottom when it is opened, so there is no hidden state between sessions. Pluto also reruns only the cells that depend on a change, a small-scale version of what targets and Snakemake do for a whole pipeline. The first cells of each notebook activate the project environment explicitly. In line with the book's preference for a series of scripts over one long document, each section of the book gets its own notebook here, and shared code is in the support package (the book's own R scripts are in its repository, `avehtari/Bayesian-Workflow`).
+Pluto notebooks get much of this for free. A cell can only use variables defined in the notebook, deleting a cell removes its variables, and the notebook is rerun top to bottom when it is opened, so there is no hidden state between sessions. Pluto also reruns only the cells that depend on a change, a small-scale version of what targets and Snakemake do for a whole pipeline. The first cells of each notebook activate the project environment explicitly. In line with the book's preference for a series of scripts over one long document, each section of the book gets its own notebook here, and shared code is in BayesianWorkflow.jl (the book's own R scripts are in its repository, `avehtari/Bayesian-Workflow`).
 "
 
 # ╔═╡ bde8d870-7d24-4ee3-937c-b9f9ac08c34c
