@@ -16,7 +16,7 @@ begin
 	using CairoMakie
 
 	# CmdStan.jl, support functions and data
-	using BayesianWorkflowCmdStanPlutoSupport
+	using BayesianWorkflow, CmdStan
 end
 
 # ╔═╡ e6c03368-ef95-4b63-b5e6-debddba6fb21

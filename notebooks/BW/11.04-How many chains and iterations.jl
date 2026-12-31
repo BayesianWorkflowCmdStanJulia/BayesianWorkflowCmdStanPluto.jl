@@ -16,7 +16,7 @@ begin
 	using CairoMakie
 
 	# CmdStan.jl, support functions and data
-	using BayesianWorkflowCmdStanPlutoSupport
+	using BayesianWorkflow, CmdStan
 end
 
 # ╔═╡ a3ddccc9-4508-491d-90f1-8e7ee4b8f54c
@@ -30,7 +30,7 @@ notebook_layout()
 
 # ╔═╡ dfbbd374-1a90-48ba-8611-579d53fcb483
 md"""
-Section 11.4 of the book: the variability of simulation-based intervals from independent draws (Figure 11.2), the accuracy of a few draws, and monitoring the mixing of several chains with ``\hat{R}``, the bulk and tail effective sample sizes, and the coverage of separate-chain intervals. The diagnostics (`rhat`, `ess_bulk`, `ess_tail`, `mcse_mean`, `mcse_quantile`) are implemented in BayesianWorkflowCmdStanPlutoSupport following Vehtari, Gelman, Simpson, et al. (2021), as in the R package `posterior`.
+Section 11.4 of the book: the variability of simulation-based intervals from independent draws (Figure 11.2), the accuracy of a few draws, and monitoring the mixing of several chains with ``\hat{R}``, the bulk and tail effective sample sizes, and the coverage of separate-chain intervals. The diagnostics (`rhat`, `ess_bulk`, `ess_tail`, `mcse_mean`, `mcse_quantile`) are implemented in BayesianWorkflow.jl following Vehtari, Gelman, Simpson, et al. (2021), as in the R package `posterior`.
 """
 
 # ╔═╡ 29b7f3dc-813a-48a9-a89f-c14fb67d9b95

@@ -16,7 +16,7 @@ begin
 	using CairoMakie
 
 	# CmdStan.jl, support functions and data
-	using BayesianWorkflowCmdStanPlutoSupport
+	using BayesianWorkflow, CmdStan
 end
 
 # ╔═╡ e81ed329-501e-46b0-ac2f-deb1d01da131
@@ -258,7 +258,7 @@ end
 
 # ╔═╡ 21477ea4-cdaf-46e7-ae45-eee9fc8564ba
 md"
-A function that is used in more than one notebook moves into the support package of this project, where it is tested once (`test/` in `BayesianWorkflowCmdStanPlutoSupport`) instead of being copied: `posterior_df`, `fit_summary` and the SBC helpers of Chapter 14 went that way. Not every cell needs this. Generalizing code that is run once costs time and adds options nobody uses; the point is to notice when code starts being reused, and to generalize it then rather than make a second copy.
+A function that is used in more than one notebook moves into BayesianWorkflow.jl, the package that the notebook projects share, where it is tested once (in its `test/` folder) instead of being copied: `posterior_df`, `fit_summary` and the SBC helpers of Chapter 14 went that way. Not every cell needs this. Generalizing code that is run once costs time and adds options nobody uses; the point is to notice when code starts being reused, and to generalize it then rather than make a second copy.
 "
 
 # ╔═╡ Cell order:

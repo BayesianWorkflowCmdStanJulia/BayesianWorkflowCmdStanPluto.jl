@@ -96,7 +96,7 @@ these are only listed when the difference changes what the text says.
 * Missing data: Figures 8.1 and 8.2 (2016 gender gap, Ghitza and Gelman 2020) and Figure 8.12
   (toxicology static sensitivity; the book's repository says the code is lost).
 * Missing data: Figure 8.7 and 8.8 (roach rootogram and PAV calibration plots) are not made
-  here; the roaches data are now in the support package (chapter 9), so this could be added.
+  here; the roaches data are now in BayesianWorkflow.jl (chapter 9), so this could be added.
   PAV-adjusted calibration plots are not implemented.
 * Missing data: Figure 8.9 uses the Nabiximols data (Chapter 18); 08.03 uses simulated data
   of the same shape.
@@ -151,7 +151,7 @@ these are only listed when the difference changes what the text says.
 ## Chapter 11: Fitting statistical models (notebooks 11.01-11.09)
 
 * Sections 11.2, 11.3, 11.5 and 11.7 have no examples to reproduce.
-* R-hat, ESS and MCSE are implemented in the support package following Vehtari et al. (2021)
+* R-hat, ESS and MCSE are implemented in BayesianWorkflow.jl following Vehtari et al. (2021)
   and the R package `posterior`; they are not checked against `posterior` itself (R's
   `posterior` is not installed). R* (Lambert and Vehtari 2022) and nested R-hat are not
   implemented.
@@ -216,7 +216,7 @@ these are only listed when the difference changes what the text says.
 * Figures 14.3 and 14.4 use `SBC_example_results("visualizations")` of the R package SBC;
   here the six scenarios are simulated directly, so the shapes match but not the counts.
 * The SBC helpers (`sbc_run`, `sbc_rank`, `sbc_gamma`, `sbc_gamma_threshold`,
-  `sbc_ecdf_band`, `sbc_plot`) are in the support package. The ECDF band uses the
+  `sbc_ecdf_band`, `sbc_plot`) are in BayesianWorkflow.jl. The ECDF band uses the
   simulation-based gamma threshold, not the exact method of Säilynoja, Bürkner, and Vehtari.
 * Number of simulations: 100-500 per setting (the book suggests up to 1000), to keep each
   notebook within the test time limit; small miscalibrations can go undetected.
@@ -273,7 +273,7 @@ these are only listed when the difference changes what the text says.
 ## Chapter 18: Predictive model checking and comparison: clinical trial (notebooks 18.01-18.04)
 
 * The data are converted from the vectors in `nabiximols.R` to
-  `data/nabiximols/nabiximols.csv` of the support package.
+  `data/nabiximols/nabiximols.csv` of BayesianWorkflow.jl.
 * All models use one Stan program in place of the `brms` formulas (normal, binomial,
   beta-binomial; centered predictors as in `brms`).
 * PSIS-LOO: observations with Pareto k > 0.7 are refitted without the observation (like
@@ -408,7 +408,7 @@ these are only listed when the difference changes what the text says.
 ## Chapter 26: Markov models for animal movement (notebooks 26.01-26.04)
 
 * Data: the positions of `sharks.HMMtracks.df` in `whiteshark_trackdata.RData` are converted to
-  `sharks/whiteshark_tracks.csv` (support package). Step lengths and turning angles are computed in
+  `sharks/whiteshark_tracks.csv` (BayesianWorkflow.jl). Step lengths and turning angles are computed in
   the notebook (great-circle distance on a sphere of radius 6371 km and initial bearings) instead of
   with `moveHMM::prepData`; small differences from moveHMM's values are possible.
 * Figure 26.1: the book's code selects the two tracks with `SharksexTrackNo == c("WSF1 T1", "WSF1 T10")`,
@@ -506,7 +506,7 @@ these are only listed when the difference changes what the text says.
 ## Chapter 30: Planetary motion (notebooks 30.01-30.02)
 
 * The run of the simplified model with default initial values (8 chains, 500 + 500 iterations, seed 123)
-  is saved in the support package (`data/planetary`) and read by notebook 30.01 (`rerun_default_init = true`
+  is saved in BayesianWorkflow.jl (`data/planetary`) and read by notebook 30.01 (`rerun_default_init = true`
   runs it again): chain times 0.7 s to 2512 s (book: about 2 to 2000 s); 3 chains reach k = 1, the others
   stay at k 3.7 (2 chains, fast), 5.8, 6.2 and 10.1 (slow); R-hat of k 2.95.
 * The likelihood by quadrature and the simulated orbits use a leapfrog integrator in Julia (as the book's
