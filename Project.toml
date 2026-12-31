@@ -15,7 +15,7 @@ PlutoUI = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
 StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
 
 [sources]
-BayesianWorkflow = {url = "https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl.git", rev = "b6f8d9f22316c83d06edcd6ab6487e39528197a1"}
+BayesianWorkflow = {url = "https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl.git", rev = "1b79ba59c6d50fca3552d2bef943d6084d98417d"}
 StatBookSuiteTools = {url = "https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl.git", rev = "4d238da2783490c2b3861f9743647c19937f5238"}
 
 [compat]
